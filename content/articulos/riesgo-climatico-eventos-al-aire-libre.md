@@ -9,8 +9,11 @@ eje: "Estrategia & Negocio"
 etiquetas: ["eventos al aire libre", "carpas", "gestión de riesgo", "expansión internacional", "producción de eventos"]
 lectura: 5
 generado: "2026-11-12"
-publicado: false
+publicado: true
+tituloSeo: ""
+revisado: "2026-12-03"
 ---
+
 Hay una palabra que Pablo Goldstein, de Tentickle Latam, repite para describir el error más frecuente de quien organiza un evento al aire libre: especular. No es un error de principiantes ni de mala fe. Es, según su experiencia después de más de una década armando carpas en seis países, algo que "lo hacen todos, hasta yo inconscientemente también lo hago". El problema no es confiar en el pronóstico. El problema es no tener un plan que funcione aunque el pronóstico falle.
 
 ## Especular con el clima no es un error, es una apuesta mal calculada
