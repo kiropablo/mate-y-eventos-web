@@ -233,13 +233,34 @@ export default async function Destacado() {
 
           <section className="sem-bloque reveal">
             <h2 className="ag-mes">Los números, medidos</h2>
+            {/* Recontado el 2/12/2026 sobre el panel. El número que estaba era
+                de la semana del 16 al 22 de AGOSTO —4.003 impresiones y 51
+                clics— y había quedado seis veces por debajo de la realidad: la
+                página donde se publica un precio estaba vendiendo un sitio seis
+                veces más chico del que es. Es la regla 10 mordiendo del lado
+                que no se ve venir: un número viejo no solo miente, acá encima
+                mentía en contra.
+
+                Las posiciones van al revés: decían "entre el segundo y el
+                sexto" y hoy son entre el quinto y el décimo. Es real y se
+                publica igual. Con cuatro veces más fichas, la agenda entró a
+                competir por búsquedas donde rankea peor; el volumen subió y el
+                promedio bajó. Corregir el volumen para arriba y callarse lo
+                otro sería quedarse con la mitad conveniente del recuento.
+
+                Los dos números son MEDIDOS, no derivados: las impresiones y los
+                clics son del sitio entero esa semana, y el 93% es la parte de
+                esos clics que entra por fichas de agenda. Antes la frase decía
+                "para las fichas de la agenda" sobre un número que era del sitio
+                entero. */}
             <p className="sem-nota">
               No estimamos audiencias. Esto es lo que reporta Google Search
-              Console para las fichas de la agenda en la semana del 16 al 22 de
-              agosto de 2026:{" "}
-              <strong>4.003 impresiones y 51 clics</strong>, con fichas que
-              aparecen entre el segundo y el sexto lugar cuando alguien busca el
-              evento por su nombre. Es el 91% del tráfico de búsqueda del sitio.
+              Console en la semana del 25 de noviembre al 1 de diciembre de
+              2026:{" "}
+              <strong>35.324 impresiones y 119 clics</strong> en todo el sitio.
+              El <strong>93% de esos clics</strong> entra por fichas de la
+              agenda, que aparecen entre el quinto y el décimo lugar cuando
+              alguien busca el evento por su nombre.
             </p>
             <p className="sem-nota">
               {/* El número va con su fecha de corte. Estaba suelto, y encima

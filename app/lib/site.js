@@ -239,24 +239,31 @@ export const EJES = [
 // refrescarlos, se miran ahí.
 export const STATS = {
   // youtube.actual.vistas del panel, que lo lee de la API de YouTube.
-  vistasYouTube: 65216,
+  vistasYouTube: 79651,
   // Cuánto crecieron las VISTAS en los últimos 30 días, calculado sobre la
-  // serie diaria del panel: 56.927 el 14/9 → 65.216 el 20/10. Está al lado del
+  // serie diaria del panel: 70.968 el 2/11 → 79.651 el 2/12. Está al lado del
   // número de vistas, así que es de eso que habla.
   //
-  // Este número BAJÓ: decía 31 y el real es 15. No es que el canal se haya
-  // frenado a la mitad, es que el 31 venía de un mes con un pico enorme (el
-  // 9/9 solo hizo 4.566 vistas, el mejor día de la historia del canal) y se
-  // publicaba como si fuera el ritmo normal. Un número inflado en la página
-  // donde se vende es el peor lugar para tener uno: el sponsor que lo
-  // verifica no vuelve. 15% mensual sostenido sigue siendo mucho —es más del
-  // doble del ritmo de Grupo eventoplus, que lleva 19 años de canal— y tiene
-  // la ventaja de que aguanta que lo miren.
-  crecimientoMensual: 15,
-  // Países donde hay audiencia DE VERDAD, no donde nos vieron pasar: los 26
-  // que dieron clic en búsqueda (Search Console) más los 14 con oyentes en la
-  // app de Spotify, sin repetir. Quedan afuera los que solo registran
-  // impresiones.
+  // Este número BAJÓ dos veces seguidas —31, después 15, ahora 12— mientras
+  // las vistas subían. No es que el canal se frene: es que cada vez que se
+  // recalcula se saca el efecto del mes anterior. El 31 venía de un mes con
+  // un pico enorme (el 9/9 solo hizo 4.566 vistas, el mejor día del canal) y
+  // se publicaba como si fuera el ritmo normal.
+  //
+  // El 12 de hoy es el crecimiento real de los últimos 30 días. Se miraron
+  // además siete ventanas de 30 días corridas hacia atrás y todas dan entre
+  // 12% y 16%: o sea que el ritmo es estable y este número no depende de qué
+  // día se lo mire, que es la única forma de que aguante una repregunta.
+  //
+  // Un número inflado en la página donde se vende es el peor lugar para tener
+  // uno: el sponsor que lo verifica no vuelve. 12% mensual sostenido sigue
+  // siendo mucho —es más del doble del ritmo de Grupo eventoplus, que lleva
+  // 19 años de canal— y tiene la ventaja de que aguanta que lo miren.
+  crecimientoMensual: 12,
+  // Países donde hay audiencia DE VERDAD, no donde nos vieron pasar: los 30
+  // que dieron clic en búsqueda (Search Console) más los que aportan oyentes
+  // en la app de Spotify y no aparecen ya en esa lista, sin repetir. Quedan
+  // afuera los que solo registran impresiones.
   //
   // El criterio se cambió el 20/10: antes se usaban los países del export
   // "todas las plataformas", que incluye Singapur, Bangladesh, Vietnam,
@@ -265,23 +272,31 @@ export const STATS = {
   // agregadores o bots. Sumarlos daba 33 y no sobrevivía a una repregunta en
   // una reunión de sponsors.
   //
-  // Recontado el 22/10 con el export nuevo de la app, que pasó de 11 países a
-  // 14. El total NO se movió: los tres que se sumaron —Panamá, Venezuela y
-  // Estados Unidos— ya estaban entre los que dan clic en búsqueda. Los únicos
-  // que aporta Spotify y no aporta Google siguen siendo Australia, Costa Rica
-  // y Puerto Rico. Que el número aguante un recuento con datos nuevos es la
-  // mejor señal de que está bien medido.
+  // OJO AL RECALCULARLO: el panel expone `spotify.perfil.paises`, y ESE es el
+  // export de "todas las plataformas" —el malo, el que trae a Azerbaiyán—. No
+  // sirve para esta cuenta. La mitad de Spotify sale del CSV de la app, que se
+  // baja a mano una vez por mes; el último es del 22/10.
+  //
+  // Recontado el 2/12. La mitad de búsqueda pasó de 26 países a 30, y en esos
+  // cuatro nuevos entró Australia, que antes la aportaba solo Spotify. Así que
+  // hoy Spotify suma únicamente Costa Rica y Puerto Rico: 30 + 2 = 32.
+  //
+  // Los dos números de países son un PISO, no una foto de hoy: la mitad de
+  // Spotify tiene seis semanas y solo puede haber crecido. Quedarse corto es
+  // el lado seguro del error en la página donde se vende.
   //
   // Ojo: YouTube no entra en esta cuenta. Sus países necesitan YouTube
   // Analytics, que pide OAuth y no alcanza con la clave que tenemos, así que
   // el número es más bajo que la audiencia real, no más alto.
-  paises: 29,
-  // De esos 29, en cuántos hay oyentes del podcast: los que lista el export de
-  // la app de Spotify (23/9 al 22/10). Los otros 15 llegan por búsqueda, leen
+  paises: 32,
+  // De esos 32, en cuántos hay oyentes del podcast: los que lista el export de
+  // la app de Spotify (23/9 al 22/10). Los otros 18 llegan por búsqueda, leen
   // la agenda y no escuchan — son audiencia igual, pero de otra cosa, y
-  // mezclarlos en un solo número hacía que el 29 tuviera que explicarse en voz
+  // mezclarlos en un solo número hacía que el 32 tuviera que explicarse en voz
   // alta en cada reunión. Publicados por separado, cada uno dice lo que es.
   paisesConOyentes: 14,
-  // Cuándo se actualizaron a mano. Es la fecha que se publica al pie.
-  actualizado: "2026-10-22",
+  // Cuándo se actualizaron a mano. Es la fecha de los DATOS, no la del día que
+  // se tocó el archivo: las vistas y el crecimiento son de la lectura del
+  // panel del 2/12.
+  actualizado: "2026-12-02",
 };
