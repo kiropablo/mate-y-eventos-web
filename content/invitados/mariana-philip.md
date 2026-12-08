@@ -2,7 +2,7 @@
 nombre: "Mariana Philip"
 rol: "Event Planner"
 bio: "Organizadora de casamientos y eventos sociales que habló sobre contratos, límites y el vínculo de confianza con los clientes."
-episodios: ["sscz4ly0wzY"]
+episodios: ["sscz4ly0wzY", "4jz8G5MZCkY"]
 episodioTitulo: "T02E32 | La letra chica del evento | Mariana Philip, Event Planner"
 web: ""
 redes: []
