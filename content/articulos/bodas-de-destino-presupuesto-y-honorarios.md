@@ -9,8 +9,11 @@ eje: "Estrategia & Negocio"
 etiquetas: ["bodas de destino", "wedding planner", "presupuesto de eventos", "honorarios", "eventos sociales"]
 lectura: 6
 generado: "2026-12-08"
-publicado: false
+publicado: true
+tituloSeo: ""
+revisado: "2026-12-08"
 ---
+
 Organizar una boda de destino tiene una particularidad que pocas veces se nombra con todas las letras: el organizador ve el lugar, prueba la comida y evalúa a los proveedores por los novios, que muchas veces no pisan el país hasta el día del evento. Eso cambia por completo la naturaleza del trabajo. Ya no se trata solo de coordinar proveedores, sino de convertirse en los ojos, el paladar y el criterio de alguien que confía a ciegas.
 
 ## La confianza reemplaza a la inspección
