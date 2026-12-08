@@ -9,8 +9,11 @@ eje: "Estrategia & Negocio"
 etiquetas: ["comisiones", "ambientación", "flores", "presupuestos", "proveedores"]
 lectura: 6
 generado: "2026-12-08"
-publicado: false
+publicado: true
+tituloSeo: ""
+revisado: "2026-12-08"
 ---
+
 Victoria Randazzo lleva 25 años ambientando eventos, desde hoteles como el Faena hasta fiestas de 15 y bodas de cientos de invitados. En su recorrido hay un patrón que atraviesa toda la industria de eventos, no solo la floral: el precio que paga el cliente final casi nunca refleja únicamente el trabajo del proveedor que lo factura. Hay capas intermedias, muchas invisibles, que se terminan trasladando al presupuesto sin que nadie las explique.
 
 ## La comisión que nadie declara encarece todos los rubros, no solo el propio
