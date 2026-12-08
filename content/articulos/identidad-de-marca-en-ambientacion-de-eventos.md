@@ -9,8 +9,11 @@ eje: "Estrategia & Negocio"
 etiquetas: ["diseño de eventos", "ambientación", "identidad de marca", "producción", "branding"]
 lectura: 6
 generado: "2026-12-08"
-publicado: false
+publicado: true
+tituloSeo: ""
+revisado: "2026-12-08"
 ---
+
 Hay una idea que atraviesa toda la conversación con Martín Roig y que vale la pena desarmar: la identidad no es un estilo que se elige, es un criterio que se repite hasta que deja huella. Roig lo compara con reconocer un auto sin leer el logo o identificar una cartera de Hermès sin que diga Hermès en ningún lado visible. Esa comparación no es decorativa: explica por qué en un mercado donde cualquiera puede sacar una foto de Pinterest y pedirle a un proveedor "esto mismo", la diferencia real entre una marca y una copia no está en el objeto sino en la cantidad de decisiones acumuladas detrás de él.
 
 ## La mística se construye repitiendo, no inventando cada vez
