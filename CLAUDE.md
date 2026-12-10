@@ -260,7 +260,7 @@ Todo lo que se puede contar, se cuenta solo: lo escribe `scripts/contar-estado.m
 desde la Action **Estado**, todos los días a las 11 (después de toda la cadena de contenido). Lo de abajo no se toca a mano.
 
 <!-- CONTADO:INICIO -->
-Contado solo el 8/12/2026. No editar a mano: lo reescribe
+Contado solo el 10/12/2026. No editar a mano: lo reescribe
 `scripts/contar-estado.mjs` y se pierde.
 
 - **55 transcripciones**, 55 con subtítulos.
@@ -268,9 +268,9 @@ Contado solo el 8/12/2026. No editar a mano: lo reescribe
 - **67 términos de glosario publicados** de 104 generados: quedan 37 en borrador.
 - **622 eventos aprobados** en la agenda y 49 sin aprobar (borradores IA y archivados).
 - **10 eventos verificados** por su organizador.
-- De los aprobados: 272 sin fecha anunciada y 10 argentinos sin provincia. **No son datos que falten cargar**: son eventos cuya fecha o sede todavía no se anunció, y completarlos sería inventar.
-- Search Console, semana del 30/11/2026 al 6/12/2026: **103 clics y 34.274 impresiones**. El grueso sigue entrando por fichas de agenda.
-- YouTube: **81.686 visitas** y 380 suscriptores. Ojo: `STATS.vistasYouTube` en `app/lib/site.js` es un número aparte, escrito a mano, y es el que se publica en la web.
+- De los aprobados: 281 sin fecha anunciada y 10 argentinos sin provincia. **No son datos que falten cargar**: son eventos cuya fecha o sede todavía no se anunció, y completarlos sería inventar.
+- Search Console, semana del 2/12/2026 al 8/12/2026: **91 clics y 26.000 impresiones**. El grueso sigue entrando por fichas de agenda.
+- YouTube: **81.900 visitas** y 381 suscriptores. Ojo: `STATS.vistasYouTube` en `app/lib/site.js` es un número aparte, escrito a mano, y es el que se publica en la web.
 <!-- CONTADO:FIN -->
 
 Los de Search Console y YouTube salen del **panel** (`datos.mateyeventos.com/api/data`,
