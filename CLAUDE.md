@@ -266,11 +266,11 @@ Contado solo el 16/12/2026. No editar a mano: lo reescribe
 - **56 transcripciones**, 56 con subtítulos.
 - **64 artículos**: 63 publicados y 1 en borrador.
 - **67 términos de glosario publicados** de 107 generados: quedan 40 en borrador.
-- **622 eventos aprobados** en la agenda y 71 sin aprobar (borradores IA y archivados).
+- **622 eventos aprobados** en la agenda y 75 sin aprobar (borradores IA y archivados).
 - **10 eventos verificados** por su organizador.
-- De los aprobados: 327 sin fecha anunciada y 10 argentinos sin provincia. **No son datos que falten cargar**: son eventos cuya fecha o sede todavía no se anunció, y completarlos sería inventar.
+- De los aprobados: 326 sin fecha anunciada y 10 argentinos sin provincia. **No son datos que falten cargar**: son eventos cuya fecha o sede todavía no se anunció, y completarlos sería inventar.
 - Search Console, semana del 8/12/2026 al 14/12/2026: **76 clics y 24.388 impresiones**. El grueso sigue entrando por fichas de agenda.
-- YouTube: **83.343 visitas** y 383 suscriptores. Ojo: `STATS.vistasYouTube` en `app/lib/site.js` es un número aparte, escrito a mano, y es el que se publica en la web.
+- YouTube: **83.405 visitas** y 383 suscriptores. Ojo: `STATS.vistasYouTube` en `app/lib/site.js` es un número aparte, escrito a mano, y es el que se publica en la web.
 <!-- CONTADO:FIN -->
 
 Los de Search Console y YouTube salen del **panel** (`datos.mateyeventos.com/api/data`,
