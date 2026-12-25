@@ -2,7 +2,7 @@
 nombre: "Martín Roig"
 rol: "Ambientador de eventos"
 bio: "Martín Roig, ambientador de eventos, habló sobre cómo construir una identidad propia en la decoración y puesta en escena de fiestas."
-episodios: ["nOL7wKlr60g"]
+episodios: ["nOL7wKlr60g", "-9uJMeB3--g"]
 episodioTitulo: "T02E37 | Identidad en la ambientación de eventos | Martín Roig"
 web: ""
 redes: []
