@@ -9,8 +9,11 @@ eje: "Estrategia & Negocio"
 etiquetas: ["turismo de reuniones", "mice", "buenos aires", "competitividad", "eventos internacionales"]
 lectura: 5
 generado: "2026-12-11"
-publicado: false
+publicado: true
+tituloSeo: ""
+revisado: "2026-12-25"
 ---
+
 Buenos Aires encabeza el ranking de ciudades para el segmento MICE en toda América. No en Sudamérica: en América, con Estados Unidos incluido. Es un dato que suele sorprender incluso a quienes trabajan en la industria local, acostumbrados a mirar hacia afuera como si lo de adentro fuera siempre menos. Gonzalo Pereira, director de ventas y marketing de Hilton Buenos Aires, lo plantea así en el episodio: la ciudad tiene oferta hotelera, gastronomía, cultura y locaciones de primer nivel. El problema no es el producto. Es todo lo que rodea al producto.
 
 ## Buenos Aires es entre un 30 y un 40% más cara en dólares, y aun así compite
