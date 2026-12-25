@@ -8,8 +8,10 @@ minuto: ""
 eje: "Técnico & Producción"
 relacionados: []
 generado: "2026-11-12"
-publicado: false
+publicado: true
+revisado: "2026-12-25"
 ---
+
 A diferencia de la carpa beduina, que puede armarse de "infinitas formas", la carpa estructural siempre se monta de la misma manera porque su estructura es fija. Esto la hace más adecuada para ciertos usos puntuales, como ferias, donde se necesita un formato estandarizado y funcional antes que un diferencial estético.
 
 En el episodio se menciona que este tipo de carpa ha evolucionado mucho en sus tiempos de armado, acercándose cada vez más a la velocidad de montaje de una carpa beduina, aunque históricamente requiere más gente y más vehículos para transportarla, lo que impacta directamente en el costo final para el cliente.
