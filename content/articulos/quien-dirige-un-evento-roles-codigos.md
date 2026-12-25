@@ -9,8 +9,11 @@ eje: "Estrategia & Negocio"
 etiquetas: ["dirección de eventos", "roles", "ambientación", "códigos del rubro", "identidad de marca"]
 lectura: 5
 generado: "2026-12-25"
-publicado: false
+publicado: true
+tituloSeo: ""
+revisado: "2026-12-25"
 ---
+
 Cuando se habla de "quién manda" en un evento, suele pensarse en una pirámide de poder. Pero la estructura real se parece más a una obra de teatro que a una empresa tradicional: hay una autoridad clara, definida por el rol y no por el ego, y esa autoridad cambia de mano según el momento y el terreno. Entender esa lógica es la diferencia entre un evento que fluye y uno que se cae a pedazos en el montaje.
 
 ## La autoridad en un evento es un orden de roles, no una jerarquía de poder
