@@ -9,8 +9,11 @@ eje: "Estrategia & Negocio"
 etiquetas: ["ferias", "exposiciones", "b2b", "comunicación", "marketing de eventos"]
 lectura: 5
 generado: "2026-12-29"
-publicado: false
+publicado: true
+tituloSeo: ""
+revisado: "2026-12-30"
 ---
+
 Cuando se piensa en una feria o exposición, la imagen que aparece suele ser la misma: stands, banderas, multitud circulando entre pasillos. Pero esa imagen es la superficie. Lo que organiza todo lo demás —desde la venta de espacios hasta la gacetilla de prensa— es una pregunta mucho más incómoda: ¿el expositor va a vender?
 
 Diego Abdo, gerente de comunicación de Grupo Exponenciar, lo plantea sin vueltas en el episodio: el trabajo más fuerte de una exposición es generar el punto de encuentro para que el expositor sienta que su participación fue redituable económicamente. No es una frase de marketing interno. Es, literalmente, el criterio que define si una empresa organizadora de ferias tiene negocio al año siguiente.
