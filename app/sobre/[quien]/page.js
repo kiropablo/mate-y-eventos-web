@@ -155,8 +155,9 @@ export default async function Persona({ params }) {
                     </div>
                   ))}
                 </dl>
-                <p className="sem-nota" style={{ marginTop: "18px" }}>
-                  Lo que le quedó de todo eso: <em>{p.obsesion}</em>
+                <p className="persona__obsesion">
+                  <span>Lo que le quedó de todo eso: </span>
+                  {p.obsesion}
                 </p>
               </section>
 
