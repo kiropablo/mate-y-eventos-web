@@ -280,7 +280,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .home-otros span{display:block;margin-top:4px;font-weight:400;font-size:16px;letter-spacing:0;color:var(--suave)}
 @media(max-width:820px){.home-arts,.art-grid,.home-otros{grid-template-columns:minmax(0,1fr);gap:36px}}
 /* Los números de la audiencia: una pantalla entera, y el primero la ocupa */
-.marc{--g:min(calc(90vw/var(--em)),50svh);position:relative;isolation:isolate;overflow:clip;display:grid;align-items:center;min-height:100svh;padding:clamp(48px,7svh,96px) max(5vw,20px)}
+.marc{--g:min(calc(82vw/var(--em)),50svh);position:relative;isolation:isolate;overflow:clip;display:grid;align-items:center;min-height:100svh;padding:clamp(48px,7svh,96px) max(5vw,20px)}
 .marc__luz{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 62% 70% at 34% 56%,#7a2be0,rgb(90 31 196/.62) 40%,transparent 78%);transition:opacity .16s}
 .marc__flash{position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(ellipse 70% 62% at 36% 54%,#fff,#cc94ff 34%,rgb(140 70 255/.4) 62%,transparent 84%)}
 .marc .body{max-width:44em;margin-top:16px}
@@ -665,7 +665,7 @@ section.sus-caja>h2{grid-column:1;grid-row:1/span 3}
 .ejes+.art-grid .art-card:first-child a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(28px,6vw,96px);align-items:end;padding-bottom:14px}
 .ejes+.art-grid .art-card:first-child .art-card__meta{grid-column:1/-1}
 .ejes+.art-grid .art-card:first-child .art-card__titulo{font-size:clamp(34px,5vw,74px);line-height:1.02;letter-spacing:-.028em;grid-row:2/span 2;margin-bottom:0}
-@media(max-width:820px){.ejes+.art-grid .art-card:first-child a{display:flex}.ejes a{font-size:calc(11.4vw*(.5 + .5*var(--n)))}}
+@media(max-width:820px){.ejes+.art-grid .art-card:first-child a{display:flex;align-items:stretch}.ejes+.art-grid .art-card:first-child .art-card__titulo{margin-bottom:14px}.ejes a{font-size:calc(11.4vw*(.5 + .5*var(--n)))}}
 .page-top--art{padding-bottom:0}
 .art-head__meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:18px;font-size:16px;color:var(--suave)}
 .art-head h1{max-width:13em}
@@ -792,12 +792,13 @@ section.sus-caja>h2{grid-column:1;grid-row:1/span 3}
 .retrato__nombre a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
 .retrato__rol{margin-top:6px;color:var(--suave)}
 .retrato .botones{margin-top:24px}
+.section-p h2+.lead{margin-top:18px}
 .section-p--corta{padding-bottom:clamp(20px,2.4vw,40px)}
 .palabra--disena .ren{color:transparent;-webkit-text-stroke:.022em var(--rosa);background:linear-gradient(90deg,var(--pasos));-webkit-background-clip:text;background-clip:text}
 .palabra--luz .ren{color:transparent;background:linear-gradient(90deg,#fa469180,#fa4691 78%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 .16em rgb(250 70 145/.5))}
 .persona__obsesion{margin-top:clamp(28px,3vw,44px);font-size:clamp(25px,2.3vw,36px);font-weight:560;line-height:1.16;letter-spacing:-.02em;color:#fff}
 .persona__obsesion span{display:block;margin-bottom:10px;font-size:19px;font-weight:400;letter-spacing:0;color:var(--suave)}
-@media(max-width:820px){.retrato,.retrato--abre{display:block;min-height:0}.retrato__foto,.retrato--der .retrato__foto{--lados:#000,#000;--alto:transparent,#000 12% 56%,transparent 90%;position:relative;left:auto;right:auto;display:block;width:100%;height:auto;margin-bottom:-32%;object-fit:cover;object-position:50% 0}.retrato--abre .retrato__foto{--alto:#000 56%,transparent 90%}.retrato--izq .retrato__foto{aspect-ratio:941/1360}.retrato--der .retrato__foto{aspect-ratio:853/1130}.retrato__texto{width:auto;padding-top:0}.retrato .piezas{display:none}.retrato__frase{font-size:clamp(32px,9vw,54px)}.retrato__frase .palabra{--tope:9em!important}}
+@media(max-width:820px){.retrato,.retrato--abre{display:block;min-height:0}.retrato__foto,.retrato--der .retrato__foto{--lados:#000,#000;--alto:transparent,#000 12% 60%,transparent 92%;position:relative;left:auto;right:auto;display:block;width:100%;height:auto;margin-bottom:-24%;object-fit:cover;object-position:50% 0}.retrato--abre .retrato__foto{--alto:#000 60%,transparent 92%}.retrato--izq .retrato__foto{aspect-ratio:941/1360}.retrato--der .retrato__foto{aspect-ratio:853/1130}.retrato__texto{width:auto;padding-top:0}.retrato .piezas{display:none}.retrato__frase{font-size:clamp(32px,9vw,54px)}.retrato__frase .palabra{--tope:9em!important}}
 .ver-lista{display:grid}
 .ver-item{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px clamp(20px,3.4vw,52px);border-top:1px solid var(--raya);padding-block:20px}
 .ver-item dt{font-weight:620;font-size:20px;line-height:1.25;letter-spacing:-.012em}
@@ -1047,7 +1048,7 @@ footer.site>.fondo{opacity:.8;-webkit-mask-image:linear-gradient(transparent,#00
   .emp__fecha{margin-top:4px}
   .emp .btn{margin-top:14px;min-height:50px}
   .emp__pz--a{width:34vw;height:44vw;right:-9vw;top:-3svh}
-  .emp__pz--b{width:15vw;height:15vw;top:34px}
+  .emp__pz--b{display:none}
   .empuja--viva .empuja__logo{top:18px;left:20px}
   .empuja__logo img{height:48px}
   .empuja--viva .empuja__flechas{display:none}
@@ -1060,6 +1061,7 @@ footer.site>.fondo{opacity:.8;-webkit-mask-image:linear-gradient(transparent,#00
 /* ---------- El mate blanco con su humo ----------
    La foto mide 1104x2856: la yerba queda al 34 % de su alto y la base al 76 %. */
 .mate{position:relative;height:210vh;background:#05030b}
+.mate::after{content:"";position:absolute;inset:auto 0 0;height:min(24vh,260px);background:linear-gradient(transparent,var(--noche));pointer-events:none}
 .mate__sala{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate}
 .mate__mesa{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--noche) 0,transparent 24% 48%,rgb(5 3 11/.9) 76%,#05030b)}
 .mate__cols{height:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;column-gap:clamp(20px,4vw,70px)}
