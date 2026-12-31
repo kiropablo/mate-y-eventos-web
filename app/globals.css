@@ -61,7 +61,7 @@ p strong,p b{color:#fff}
 .ren+.ren{margin-top:calc(var(--sube)*1em + .13em)}
 .lt{display:inline-block}
 .palabra--entera .ren{width:max-content;max-width:100%}
-.aplastada{display:block;font-weight:700;font-size:min(8.6cqw,.56em);font-stretch:125%;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.aplastada{display:block;font-size:min(12.4cqw,.84em);line-height:1.05;white-space:nowrap}
 .palabra--apaga .ren{color:transparent;background:linear-gradient(90deg,#fa4691,#fa4691b0);-webkit-background-clip:text;background-clip:text}
 .palabra--escanea .ren{color:transparent;background:linear-gradient(100deg,#fa4691a8 0 38%,#fa4691 46%,#ffb3d2 50%,#fa4691 54%,#fa4691 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text}
 @media(prefers-reduced-motion:no-preference){
@@ -296,7 +296,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .flechas button{width:52px;height:52px;background:none;border:1.5px solid rgb(255 255 255/.55);display:grid;place-items:center;transition:.25s}
 .flechas button:hover{background:#fff;color:var(--noche)}
 .flechas svg{width:22px;fill:none;stroke-width:2}
-.pista{--borde:max(var(--lado),(100vw - var(--ancho))/2);display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--borde);padding:4px var(--borde) 22px;scrollbar-color:rgb(255 255 255/.4) transparent;scrollbar-width:thin}
+.pista{--borde:max(var(--lado),(100% - var(--ancho))/2);display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--borde);padding:4px var(--borde) 22px;scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
 .pista li{flex:0 0 min(400px,82vw);scroll-snap-align:start}
 .epi{display:block;text-decoration:none}
 .epi__tit{display:block;margin-top:14px;font-weight:560;font-size:18px;line-height:1.32}
