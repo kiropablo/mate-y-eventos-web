@@ -52,7 +52,7 @@ export const LINKS = {
     "PL1OwlqOnmoluVg-uiZcydhmojYqvPcmtc", // Temporada 1 (fallback)
   ],
   pressDrive:
-    "https://drive.google.com/drive/folders/1tMclvGZe9qtGz9xjnWGcNbHfZAmQFiia?usp=sharing",
+    "https://drive.google.com/drive/folders/1Yyt6ONQqq4X1Y909JhcpBrj6ZfOlG_Cb?usp=sharing",
   pressPhotos:
     "https://drive.google.com/drive/folders/1N80cWb66co3PDHsFQCoxW1oKV_A1AlJ3?usp=sharing",
 };

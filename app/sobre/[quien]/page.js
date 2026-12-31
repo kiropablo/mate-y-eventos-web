@@ -7,6 +7,7 @@ import { getArticulos } from "../../lib/articulos";
 import { migas } from "../../lib/migas";
 import { SITE, LINKS, AUTORES } from "../../lib/site";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
 
 // La biografía se guarda en texto plano y el link se pone acá, al dibujarla.
 //
@@ -74,6 +75,12 @@ export function generateMetadata({ params }) {
   };
 }
 
+// Nombre y apellido, cada uno en su renglón. El espacio queda en el texto.
+function partido(nombre) {
+  const [a, ...b] = nombre.split(" ");
+  return <><span>{a}</span> <span>{b.join(" ")}</span></>;
+}
+
 export default async function Persona({ params }) {
   const p = quienEs(params.quien);
   if (!p) notFound();
@@ -126,24 +133,17 @@ export default async function Persona({ params }) {
         <SiteNav />
       </div>
 
-      <section className="page-top" data-accent="blue">
+      <section className="page-top page-top--persona" data-accent="blue">
+        <Escena de="persona" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/sobre">Quiénes somos</Link> / {p.nombre}
           </div>
-          <h1>{p.nombre}</h1>
+          <h1 className="t-nombre">{partido(p.nombre)}</h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             {p.cargo} de <strong>{SITE.name}</strong>. {conLinkAV(p.bio)}
           </p>
-          <div
-            style={{
-              marginTop: "26px",
-              display: "flex",
-              gap: "12px",
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="botones">
             {p.perfil ? (
               <a
                 className="btn btn--ghost"
@@ -171,7 +171,8 @@ export default async function Persona({ params }) {
       <section className="section-p" data-accent="blue">
         <div className="wrap">
           <div className="persona">
-            <div className="persona__foto">
+            <div className="persona__foto sala">
+              <span className="sala__luz" aria-hidden="true" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={foto} alt={p.nombre} width={800} height={1000} />
             </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { anotarSalida } from "../lib/medir-salida";
+import { PORTADAS } from "../lib/portadas";
 
 // La fachada del reproductor: miniatura más botón de play, y el iframe recién
 // al hacer clic.
@@ -30,6 +31,8 @@ export default function EpisodePlayer({
 }) {
   const [play, setPlay] = useState(false);
 
+  const portada = PORTADAS[id];
+
   if (play) {
     return (
       <div className="ep-media">
@@ -48,7 +51,7 @@ export default function EpisodePlayer({
 
   return (
     <button
-      className="ep-media ep-facade"
+      className={portada ? "ep-media ep-facade" : "ep-media ep-facade ep-facade--vieja"}
       onClick={() => {
         if (medir) anotarSalida("youtube");
         setPlay(true);
@@ -57,7 +60,7 @@ export default function EpisodePlayer({
     >
       {/* miniatura de YouTube con alt descriptivo (SEO + accesibilidad) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={thumb} alt={`Miniatura del episodio: ${title}`} loading="lazy" />
+      <img src={portada ? portada.grande || portada.tapa : thumb} alt={`Miniatura del episodio: ${title}`} loading="lazy" />
       <span className="ep-play" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <path d="M8 5v14l11-7z" />

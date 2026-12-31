@@ -1,4 +1,4 @@
-import { Inter, Space_Grotesk, Rajdhani } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Atmosphere from "./components/Atmosphere";
 import Motion from "./components/Motion";
@@ -6,26 +6,19 @@ import Contador from "./components/Contador";
 import { SITE, LINKS, AUTORES, EJES } from "./lib/site";
 import { jsonLdSeguro } from "./lib/jsonld";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter",
+// Una sola letra para todo el sitio, servida desde acá: 87 KB en vez de tres
+// familias. Es variable, y eso es lo que deja que las palabras se abran y se
+// aprieten sin cargar un archivo más.
+const archivo = localFont({
+  src: "./fuentes/archivo.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
   display: "swap",
+  adjustFontFallback: "Arial",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const rajdhani = Rajdhani({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-rajdhani",
-  display: "swap",
-});
+export const viewport = { themeColor: "#120a30" };
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -179,9 +172,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${rajdhani.variable}`}
+      className={archivo.variable}
     >
-      <body data-accent="blue">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }}

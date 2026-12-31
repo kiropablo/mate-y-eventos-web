@@ -7,6 +7,8 @@ import Link from "next/link";
 // formas de decirlo y por la definición, sin acentos ni mayúsculas, para que
 // "rider tecnico" encuentre "rider técnico".
 
+const ABC = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+
 export default function BuscadorGlosario({ terminos }) {
   const [busca, setBusca] = useState("");
 
@@ -47,6 +49,17 @@ export default function BuscadorGlosario({ terminos }) {
         />
       </div>
 
+      {/* El abecedario entero. Las letras que no tienen nada quedan apagadas. */}
+      <nav className="abc" aria-label="Ir a una letra">
+        {ABC.map((l) =>
+          grupos.some(([g]) => g === l) ? (
+            <a key={l} href={`#letra-${l}`}>{l}</a>
+          ) : (
+            <span key={l} aria-hidden="true">{l}</span>
+          )
+        )}
+      </nav>
+
       <p className="ag-cuenta">
         {visibles.length === 0
           ? "Ningún término con esa búsqueda"
@@ -54,12 +67,13 @@ export default function BuscadorGlosario({ terminos }) {
       </p>
 
       {grupos.map(([letra, lista]) => (
-        <section className="glo-grupo reveal" key={letra}>
+        <section className="glo-grupo" key={letra} id={`letra-${letra}`}>
           <h2 className="glo-letra">{letra}</h2>
           <div className="glo-lista">
             {lista.map((t) => (
               <Link
                 className="glo-item"
+                data-acto={t.slug}
                 href={`/glosario/${t.slug}`}
                 key={t.slug}
               >

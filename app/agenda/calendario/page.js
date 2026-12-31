@@ -5,6 +5,8 @@ import SuscribirCalendario from "./SuscribirCalendario";
 import { getEventos, yaPaso } from "../../lib/agenda";
 import { SITE } from "../../lib/site";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/agenda/calendario" },
@@ -121,15 +123,13 @@ export default async function Calendario() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="agenda" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/agenda">Agenda</Link> / Calendario
           </div>
           <h1>
-            La agenda,{" "}
-            <br />
-            dentro de tu calendario.
+            La agenda, <Palabra acto="entra">dentro</Palabra> de tu calendario.
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Suscribite una vez y listo: cada evento que sumamos a la agenda

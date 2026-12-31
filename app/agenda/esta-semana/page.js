@@ -7,11 +7,12 @@ import {
   hoyISO,
   sumarDias,
   enCurso,
-  TIPO_COLOR,
   MESES_LARGO,
 } from "../../lib/agenda";
 import { SITE } from "../../lib/site";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/agenda/esta-semana" },
@@ -171,15 +172,13 @@ export default async function EstaSemana() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="semana" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/agenda">Agenda</Link> / Esta semana
           </div>
           <h1>
-            Esta semana{" "}
-            <br />
-            en eventos.
+            Esta <Palabra acto="sube">semana</Palabra> en eventos.
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             {total === 0 ? (
@@ -203,6 +202,26 @@ export default async function EstaSemana() {
 
       <section className="section-p" data-accent="blue">
         <div className="wrap">
+          {/* Los siete días de un vistazo: cada raya es un evento que ese día
+              está abierto. Es dibujo; la lista con links va abajo. */}
+          <ol className="siete crece" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, i) => sumarDias(hoy, i)).map((d) => {
+              const n = [...ahora, ...arrancan].filter(
+                (e) => e.fechaInicio <= d && (e.fechaFin || e.fechaInicio) >= d
+              ).length;
+              return (
+                <li key={d} className={d === hoy ? "hoy" : undefined}>
+                  <span className="siete__dia">{diaDe(d).slice(0, 3)}</span>
+                  <b>{Number(d.slice(8, 10))}</b>
+                  <span className="siete__pila">
+                    {Array.from({ length: Math.min(n, 14) }, (_, k) => (
+                      <i key={k} style={{ "--i": k }} />
+                    ))}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
           {eventos.length === 0 ? (
             <div className="hold reveal">
               <span className="tag">Muy pronto</span>
@@ -214,7 +233,7 @@ export default async function EstaSemana() {
           ) : (
             <>
               {ahora.length > 0 && (
-                <section className="sem-bloque reveal">
+                <section className="sem-bloque ag-tramo reveal">
                   <h2 className="ag-mes">Sucediendo ahora</h2>
                   <Tabla eventos={ahora} />
                 </section>
@@ -222,7 +241,7 @@ export default async function EstaSemana() {
 
               {dias.map(([dia, lista], i) => (
                 <section
-                  className="sem-bloque reveal"
+                  className="sem-bloque ag-tramo reveal"
                   key={dia}
                   style={{ transitionDelay: `${Math.min(i, 5) * 0.05}s` }}
                 >
@@ -275,17 +294,13 @@ function Tabla({ eventos }) {
     <div className="ag-tabla">
       {eventos.map((ev) => (
         <Link href={`/agenda/${ev.slug}`} key={ev.slug} className="ag-fila">
-          <span className="ag-fila__fecha">{diaCorto(ev)}</span>
+          <span className={diaCorto(ev).length > 6 ? "ag-fila__fecha ag-fila__fecha--largo" : "ag-fila__fecha"}>{diaCorto(ev)}</span>
           <span className="ag-fila__cuerpo">
             <span className="ag-fila__nombre">
-              <span
-                className="dot"
-                style={{ background: TIPO_COLOR[ev.tipo] || "#9aa3b2" }}
-              />
               <Destaque destacado={ev.destacado} pago={ev.destacadoPago} />
               {ev.nombre}
             </span>
-            <span className="ag-fila__meta">
+            <span className="ag-fila__meta" data-tipo={ev.tipo || undefined}>
               {[ev.venue || ev.ciudad || ev.provincia, ev.pais]
                 .filter(Boolean)
                 .join(", ")}
@@ -310,6 +325,11 @@ function tituloDia(diaISO, hoy) {
   const [a, m, d] = diaISO.split("-").map(Number);
   const nombre = DIAS[new Date(Date.UTC(a, m - 1, d)).getUTCDay()];
   return `${mayus(nombre)} ${d} de ${MESES_LARGO[m - 1].toLowerCase()}`;
+}
+
+function diaDe(diaISO) {
+  const [a, m, d] = diaISO.split("-").map(Number);
+  return DIAS[new Date(Date.UTC(a, m - 1, d)).getUTCDay()].toLowerCase();
 }
 
 // "19 de agosto".

@@ -13,6 +13,8 @@ import {
 import { SITE } from "../lib/site";
 import { todosLosCortes, textosDe } from "./cortes";
 import { jsonLdSeguro } from "../lib/jsonld";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/agenda" },
@@ -82,14 +84,12 @@ export default async function Agenda() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="agenda" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Agenda
+          <div className="eyebrow reveal">Agenda
           </div>
           <h1>
-            Agenda de eventos de{" "}
-            <br />
-            Argentina y Latinoamérica
+            Agenda de <Palabra acto="llena">eventos</Palabra> de Argentina y Latinoamérica
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             <strong>Los eventos donde hay que estar.</strong> Congresos, expos,
@@ -111,6 +111,10 @@ export default async function Agenda() {
             </div>
           ) : (
             <>
+              <AgendaLista
+                proximos={proximos.map(resumen)}
+                pasados={pasados.map(resumen)}
+              >
               {estaSemana > 0 && (
                 <Link className="ag-semana reveal" href="/agenda/esta-semana">
                   <span className="ag-semana__tag">Esta semana</span>
@@ -123,10 +127,7 @@ export default async function Agenda() {
                   </span>
                 </Link>
               )}
-              <AgendaLista
-                proximos={proximos.map(resumen)}
-                pasados={pasados.map(resumen)}
-              />
+              </AgendaLista>
               {/* La radiografía va acá y no al pie: es lo único del sitio que
                   publica datos propios, y el que está mirando la agenda es
                   exactamente el que los quiere. */}

@@ -1,14 +1,30 @@
+"use client";
+
+// De cliente por peso, no por comportamiento: así los trazos viajan una sola
+// vez en el JavaScript compartido y no repetidos en los datos de cada página.
+// En el HTML del servidor sale igual, entero.
 import Link from "next/link";
 import { SITE, LINKS } from "../lib/site";
+import { LOGO } from "../lib/piezas";
+import { Luz } from "./Escena";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="site">
+      <Luz foto="cortina" de="22% 60% 46% 74% 90% 100%" />
       <div className="wrap">
         <div className="foot-grid">
           <div className="foot-brand">
+            {/* El mate, que anduvo desarmado por toda la página, acá se arma. */}
+            <svg className="pie__mate" viewBox="-41 -15 812 1040" width="812" height="1040" aria-hidden="true">
+              {LOGO.map(([color, d, x, y], i) => (
+                <g key={i} style={{ "--dx": `${x}px`, "--dy": `${y}px`, "--i": i }}>
+                  <path fill={color} d={d} transform="matrix(1.9976 0 0 1.9976 -48.3324 -173.765)" />
+                </g>
+              ))}
+            </svg>
             <div className="brand">Mate y Eventos</div>
             <p className="lead">
               {SITE.tagline}. Un proyecto de Pablo Quiroga y Alexis Vidal.

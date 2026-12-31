@@ -9,6 +9,7 @@ import { getInvitado } from "../../../lib/invitados";
 import { getEpisodes } from "../../../lib/youtube";
 import { getArticulos } from "../../../lib/articulos";
 import { articulosQueNombran } from "../../../lib/menciones";
+import "../../../interno.css";
 
 // Cómo se vería la ficha de un invitado si se publicara.
 //

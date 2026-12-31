@@ -6,6 +6,8 @@ import Edicion from "../Edicion";
 import { metaEdicion, schemaEdicion } from "../comun";
 import { getEventos, edicionesImperdibles, mesLargo } from "../../lib/agenda";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
 
 export const revalidate = 3600;
 
@@ -67,16 +69,14 @@ export default async function EdicionDelMes({ params }) {
       </div>
 
       <section className="page-top" data-accent="magenta">
+        <Escena de="imperdibles" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/imperdibles">Imperdibles</Link> /{" "}
             {mesLargo(edicion.mes)}
           </div>
           <h1>
-            Los imperdibles{" "}
-            <br />
-            de {mesLargo(edicion.mes)}.
+            Los <Palabra acto="manda">imperdibles</Palabra> de {mesLargo(edicion.mes)}.
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             De todo lo que pasó ese mes en la industria, estos son los que

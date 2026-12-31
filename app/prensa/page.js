@@ -2,6 +2,8 @@ import Link from "next/link";
 import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import { SITE, LINKS } from "../lib/site";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/prensa" },
@@ -18,12 +20,12 @@ export default function Prensa() {
       </div>
 
       <section className="page-top" data-accent="magenta">
+        <Escena de="prensa" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Prensa
+          <div className="eyebrow reveal">Prensa
           </div>
           <h1>
-            Material <br />para prensa.
+            Material para <Palabra acto="prensa">prensa.</Palabra>
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Todo lo que necesitás para escribir sobre Mate y Eventos o sumarnos a
@@ -34,8 +36,7 @@ export default function Prensa() {
 
       <section className="section-p" data-accent="magenta">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">01</span>Descargas
+          <div className="eyebrow reveal">Descargas
           </div>
           <div className="press-grid" style={{ marginTop: "30px" }}>
             <article className="press-card press-card--main reveal">
@@ -75,10 +76,9 @@ export default function Prensa() {
 
       <section className="section-p" data-accent="magenta" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">02</span>Contacto de prensa
+          <div className="eyebrow reveal">Contacto de prensa
           </div>
-          <h2 className="clip" style={{ marginTop: "10px" }}>
+          <h2>
             Hablemos.
           </h2>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>

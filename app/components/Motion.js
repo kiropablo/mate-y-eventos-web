@@ -3,193 +3,137 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+// El movimiento del sitio. Todo lo que hay acá es un agregado: sin JavaScript
+// las páginas se ven enteras, y con prefers-reduced-motion quedan quietas.
 export default function Motion() {
   const pathname = usePathname();
-  const parsRef = useRef([]);
-  const hstageRef = useRef(null);
+  const primera = useRef(true);
 
-  // Listeners que se montan una sola vez: scroll (progreso + parallax) y cursor.
+  // Cuánto se leyó de la página, de 0 a 1, en --p. Lo usan la raya de arriba y
+  // el mate de los artículos, que se va llenando.
   useEffect(() => {
-    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pbar = document.getElementById("pbar");
-    let ih = window.innerHeight;
-    let ticking = false;
-
-    const onResize = () => {
-      ih = window.innerHeight;
+    const raiz = document.documentElement;
+    let pedido = 0;
+    const cuadro = () => {
+      pedido = 0;
+      const h = raiz.scrollHeight - window.innerHeight;
+      raiz.style.setProperty("--p", h > 0 ? Math.min(window.scrollY / h, 1).toFixed(4) : "0");
     };
-
-    const frame = () => {
-      const y = window.pageYOffset;
-      const h = document.documentElement.scrollHeight - ih;
-      if (pbar) pbar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
-      if (!rm) {
-        parsRef.current.forEach((el) => {
-          el.style.transform =
-            "translate3d(0," + y * Number(el.dataset.speed || 0) + "px,0)";
-        });
-        const hstage = hstageRef.current;
-        if (hstage) {
-          const p = Math.min(y / ih, 1);
-          hstage.style.opacity = String(1 - p * 1.15);
-          hstage.style.transform = "translate3d(0," + p * 44 + "px,0)";
-        }
-      }
-      ticking = false;
+    const alMover = () => {
+      if (!pedido) pedido = requestAnimationFrame(cuadro);
     };
-
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(frame);
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("resize", onResize);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    frame();
-
-    // Cursor con inercia (solo desktop, sin reduced-motion)
-    let stop = () => {};
-    if (!rm) {
-      const c = document.getElementById("cursor");
-      if (c) {
-        let tx = window.innerWidth / 2;
-        let ty = window.innerHeight / 2;
-        let cx = tx;
-        let cy = ty;
-        let raf;
-        const move = (e) => {
-          tx = e.clientX;
-          ty = e.clientY;
-          c.style.opacity = "1";
-        };
-        const out = (e) => {
-          if (!e.relatedTarget) c.style.opacity = "0";
-        };
-        const loop = () => {
-          cx += (tx - cx) * 0.11;
-          cy += (ty - cy) * 0.11;
-          c.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
-          raf = requestAnimationFrame(loop);
-        };
-        window.addEventListener("mousemove", move);
-        window.addEventListener("mouseout", out);
-        loop();
-        stop = () => {
-          window.removeEventListener("mousemove", move);
-          window.removeEventListener("mouseout", out);
-          cancelAnimationFrame(raf);
-        };
-      }
-    }
-
+    window.addEventListener("scroll", alMover, { passive: true });
+    window.addEventListener("resize", alMover);
+    cuadro();
     return () => {
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", onScroll);
-      stop();
+      window.removeEventListener("scroll", alMover);
+      window.removeEventListener("resize", alMover);
+      cancelAnimationFrame(pedido);
     };
   }, []);
 
-  // Observers y marquee: se rehacen en cada cambio de página.
   useEffect(() => {
-    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // refs de parallax para el frame de scroll
-    parsRef.current = [].slice.call(document.querySelectorAll(".par"));
-    hstageRef.current = document.getElementById("hstage");
+    // El barrido de luz, solo al pasar de una página a otra.
+    const barrido = document.getElementById("barrido");
+    if (!primera.current && barrido && !quieto) {
+      barrido.classList.remove("va");
+      void barrido.offsetWidth;
+      barrido.classList.add("va");
+    }
+    primera.current = false;
 
-    // count-up
-    const count = (el) => {
-      const to = +el.dataset.to;
-      if (rm) {
-        el.textContent = to.toLocaleString("es-AR");
-        return;
-      }
+    const contar = (el) => {
+      const hasta = +el.dataset.to;
+      if (quieto) return;
       let t0 = null;
-      const d = 1500;
-      const step = (ts) => {
-        if (!t0) t0 = ts;
-        const p = Math.min((ts - t0) / d, 1);
-        const e = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(to * e).toLocaleString("es-AR");
-        if (p < 1) requestAnimationFrame(step);
+      const paso = (t) => {
+        if (!t0) t0 = t;
+        const p = Math.min((t - t0) / 1400, 1);
+        el.textContent = Math.round(hasta * (1 - Math.pow(1 - p, 4))).toLocaleString("es-AR");
+        if (p < 1) requestAnimationFrame(paso);
       };
-      requestAnimationFrame(step);
+      requestAnimationFrame(paso);
+    };
+    const entrar = (el) => {
+      if (el.classList.contains("palabra")) el.classList.add("actua");
+      else el.classList.add("in");
+      if (el.classList.contains("stat")) el.querySelectorAll(".cnt").forEach(contar);
     };
 
-    // Lo que ya está a la vista no se esconde nunca.
-    //
-    // Se marca como revelado ANTES de poner html.js y en el mismo bloque
-    // sincrónico: el navegador no puede pintar entre las dos líneas, así que
-    // nunca llega a existir un cuadro con ese contenido apagado. Sin esto, en
-    // una carga en frío la página se pintaba entera —que es lo que queremos—
-    // y al hidratar se atenuaba y bajaba 30px durante 0,8s antes de volver.
-    // El bajón se veía justo cuando el lector empezaba a leer.
-    const altoVentana = window.innerHeight;
-    document.querySelectorAll(".reveal,.clip").forEach((el) => {
+    // Lo que ya está a la vista no se esconde nunca: se marca ANTES de poner
+    // html.js, en el mismo bloque, así el navegador no llega a pintarlo apagado.
+    const todos = [...document.querySelectorAll(".reveal,.palabra--entera,.crece,.pie__mate")];
+    const alto = window.innerHeight;
+    for (const el of todos) {
       const r = el.getBoundingClientRect();
-      if (r.top < altoVentana && r.bottom > 0) {
-        el.classList.add("in");
-        if (el.classList.contains("stat")) el.querySelectorAll(".cnt").forEach(count);
-      }
-    });
-
-    // Recién acá se marca el documento como "con JavaScript".
-    //
-    // Las reglas que esconden el contenido cuelgan de html.js, así que hasta
-    // esta línea la página se ve entera. Si algo de esto falla o tarda, lo
-    // peor que pasa es que no haya animación; nunca que la home quede en
-    // blanco esperando un observador que no llegó.
+      if (r.top < alto && r.bottom > 0) entrar(el);
+    }
     document.documentElement.classList.add("js");
 
-    // reveal / clip
-    const io = new IntersectionObserver(
+    const ojo = new IntersectionObserver(
       (es) => {
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            if (e.target.classList.contains("stat")) {
-              e.target.querySelectorAll(".cnt").forEach(count);
-            }
-            io.unobserve(e.target);
-          }
-        });
+        for (const e of es) {
+          if (!e.isIntersecting) continue;
+          entrar(e.target);
+          ojo.unobserve(e.target);
+        }
       },
-      { threshold: 0.2 }
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
-    // Los que ya se marcaron arriba quedan afuera: si se observaran igual, el
-    // observador volvería a llamar a count() y los números de las métricas
-    // arrancarían la cuenta de cero por segunda vez.
-    document
-      .querySelectorAll(".reveal:not(.in),.clip:not(.in)")
-      .forEach((el) => io.observe(el));
+    for (const el of todos) if (!el.matches(".in,.actua")) ojo.observe(el);
 
-    // acento por scroll (azul <-> magenta)
-    const accIO = new IntersectionObserver(
-      (es) => {
-        es.forEach((e) => {
-          if (e.isIntersecting && e.target.dataset.accent) {
-            document.body.dataset.accent = e.target.dataset.accent;
+    // El seguidor: la luz que acompaña al mouse sobre las caras. En un
+    // teléfono, donde no hay mouse, se queda donde la puso la página.
+    const salas = [...document.querySelectorAll(".sala")];
+    const sueltas = [];
+    if (!quieto && matchMedia("(hover:hover)").matches) {
+      for (const s of salas) {
+        let x = 0, y = 0, tx = 0, ty = 0, id = 0;
+        const sigue = () => {
+          x += (tx - x) * 0.12;
+          y += (ty - y) * 0.12;
+          s.style.setProperty("--mx", x.toFixed(1) + "px");
+          s.style.setProperty("--my", y.toFixed(1) + "px");
+          id = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(sigue) : 0;
+        };
+        const mueve = (e) => {
+          const r = s.getBoundingClientRect();
+          tx = e.clientX - r.left;
+          ty = e.clientY - r.top;
+          if (!s.classList.contains("sala--viva")) {
+            x = tx;
+            y = ty;
+            s.classList.add("sala--viva");
           }
+          if (!id) id = requestAnimationFrame(sigue);
+        };
+        const sale = () => s.classList.remove("sala--viva");
+        s.addEventListener("pointermove", mueve);
+        s.addEventListener("pointerleave", sale);
+        sueltas.push(() => {
+          s.removeEventListener("pointermove", mueve);
+          s.removeEventListener("pointerleave", sale);
+          cancelAnimationFrame(id);
         });
-      },
-      { threshold: 0.5 }
-    );
-    document
-      .querySelectorAll("[data-accent]")
-      .forEach((s) => accIO.observe(s));
-
-    // marquee: duplicar el contenido una sola vez
-    const mt = document.getElementById("mtrack");
-    if (mt && !mt.dataset.dup) {
-      mt.innerHTML += mt.innerHTML;
-      mt.dataset.dup = "1";
+      }
     }
 
+    // Las flechas de las tiras corren el scroll de siempre, no lo reemplazan.
+    const flechas = (e) => {
+      const b = e.target.closest?.("[data-ir]");
+      if (!b) return;
+      const p = b.closest("[data-tira]").querySelector(".pista");
+      const li = p.children;
+      if (li.length > 1) p.scrollBy({ left: b.dataset.ir * (li[1].offsetLeft - li[0].offsetLeft), behavior: quieto ? "auto" : "smooth" });
+    };
+    document.addEventListener("click", flechas);
+
     return () => {
-      io.disconnect();
-      accIO.disconnect();
+      ojo.disconnect();
+      sueltas.forEach((f) => f());
+      document.removeEventListener("click", flechas);
     };
   }, [pathname]);
 

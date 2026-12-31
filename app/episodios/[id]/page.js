@@ -20,6 +20,10 @@ import { invitadosDelEpisodio } from "../../lib/invitados";
 import { SITE, LINKS, AUTORES } from "../../lib/site";
 import { migas } from "../../lib/migas";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import VideoEpisodio from "../../components/VideoEpisodio";
+import Descripcion from "../../components/Descripcion";
+import { PORTADAS } from "../../lib/portadas";
 
 export const revalidate = 3600;
 
@@ -167,24 +171,21 @@ export default async function Episodio({ params }) {
         <SiteNav />
       </div>
 
-      <section
-        className="page-top"
-        data-accent="blue"
-        style={{ paddingBottom: 0 }}
-      >
+      <section className="page-top page-top--ep" data-accent="blue">
+        <Escena de="episodio" />
         <div className="wrap">
           <Link href="/episodios" className="ep-back">
             ← Todos los episodios
           </Link>
-          <div className="ep-date" style={{ marginTop: "18px" }}>
-            {formatDate(ep.published)}
-          </div>
-          <h1 style={{ marginTop: "10px" }}>{partes.tema}</h1>
+          <VideoEpisodio id={ep.id} title={ep.title} portada={PORTADAS[ep.id]} />
+          <div className="ep-cab">
+          <h1 className={partes.tema.length > 46 ? "t-m" : "t-l"}>{partes.tema}</h1>
+          <div className="ep-cab__datos">
           {/* Quién vino. Si esa persona ya tiene ficha publicada, su nombre
               lleva a ella; si no, sale como texto igual que antes. El título
               del video es la fuente: es el dato que escribió una persona. */}
           {partes.invitado || invitados.length ? (
-            <p className="lead reveal" style={{ marginTop: "14px" }}>
+            <p className="lead">
               Con{" "}
               {invitados.length ? (
                 invitados.map((inv, n) => (
@@ -207,6 +208,9 @@ export default async function Episodio({ params }) {
               84 links internos que no existían. Son los que atan el contenido
               a quien lo firma, que es lo que hace verificable la autoría —para
               un lector y para una IA—. */}
+          <div className="ep-date">
+            {formatDate(ep.published)}
+          </div>
           <p className="ep-conducen">
             Conducen{" "}
             {AUTORES.map((a, i) => (
@@ -216,37 +220,23 @@ export default async function Episodio({ params }) {
               </span>
             ))}
           </p>
+          <SpotifyButton href={LINKS.spotify} />
+          </div>
+          </div>
         </div>
       </section>
 
       <section
-        className="section-p"
+        className="section-p ep-cuerpo"
         data-accent="blue"
-        style={{ paddingTop: "36px" }}
       >
         <div className="wrap">
-          <div className="ep-media" style={{ maxWidth: "900px" }}>
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${ep.id}`}
-              title={ep.title}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
 
-          <div style={{ marginTop: "26px" }}>
-            <SpotifyButton href={LINKS.spotify} />
-          </div>
 
           {ep.description ? (
-            <div style={{ marginTop: "40px", maxWidth: "760px" }}>
-              <div className="eyebrow" style={{ marginBottom: "14px" }}>
-                Sobre este episodio
-              </div>
-              <div className="ep-desc" style={{ whiteSpace: "pre-line" }}>
-                {ep.description}
-              </div>
+            <div className="ep-sobre">
+              <div className="eyebrow">Sobre este episodio</div>
+              <Descripcion>{ep.description}</Descripcion>
             </div>
           ) : null}
 
@@ -256,7 +246,7 @@ export default async function Episodio({ params }) {
               se dice en singular o en plural según cuántos haya: "Para leer"
               arriba de dos tarjetas queda raro. */}
           {articulos.length > 0 ? (
-            <div style={{ marginTop: "40px", maxWidth: "760px" }}>
+            <div className="ep-leer">
               <div className="eyebrow">
                 {articulos.length === 1 ? "Para leer" : "Para leer · " + articulos.length + " artículos"}
               </div>
@@ -265,7 +255,6 @@ export default async function Episodio({ params }) {
                   key={articulo.id}
                   href={`/articulos/${articulo.id}`}
                   className="ep-articulo"
-                  style={{ marginTop: "14px" }}
                 >
                   <h2 className="ep-articulo__titulo">{articulo.titulo}</h2>
                   <p className="ep-articulo__bajada">{articulo.bajada}</p>
@@ -297,13 +286,12 @@ export default async function Episodio({ params }) {
           {transcript ? (
             <details
               className="transcript"
-              style={{ marginTop: "48px", maxWidth: "760px" }}
             >
               <summary className="transcript__toggle">
                 <span className="transcript__label">Transcripción</span>
                 <span className="transcript__hint">Ver texto completo</span>
               </summary>
-              <div className="ep-transcript" style={{ marginTop: "20px" }}>
+              <div className="ep-transcript">
                 {bloques.map((b, i) => (
                   <section key={i}>
                     {b.titulo ? (

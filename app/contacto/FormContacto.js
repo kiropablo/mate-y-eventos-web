@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Forma } from "../components/Escena";
 
 // Las dos puertas de entrada de /contacto y el formulario al que llevan.
 //
@@ -174,14 +175,14 @@ export default function FormContacto({ email }) {
 
   return (
     <>
-      <div className="grid grid--2">
+      <div className="puertas">
         {PUERTAS.map((p, i) => (
           <article
-            className="card reveal"
+            className="puerta"
             key={p.id}
-            style={i > 0 ? { transitionDelay: ".1s" } : undefined}
           >
-            <div className="eyebrow" style={{ marginBottom: "12px" }}>
+            <Forma de={i ? "zigzag" : "recta"} />
+            <div className="eyebrow">
               {p.eyebrow}
             </div>
             <h3>{p.titulo}</h3>
@@ -189,7 +190,6 @@ export default function FormContacto({ email }) {
             <button
               type="button"
               className={p.clase}
-              style={{ marginTop: "18px" }}
               onClick={() => abrir(p.id)}
               aria-expanded={motivo === p.id}
             >

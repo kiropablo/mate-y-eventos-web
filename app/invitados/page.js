@@ -5,6 +5,10 @@ import { getInvitados } from "../lib/invitados";
 import { migas } from "../lib/migas";
 import { SITE, AUTORES } from "../lib/site";
 import { jsonLdSeguro } from "../lib/jsonld";
+import Escena, { Luz } from "../components/Escena";
+import Figuritas from "../components/Figuritas";
+import { getFiguritas } from "../lib/figuritas";
+import Palabra from "../components/Palabra";
 
 // Quiénes pasaron por el podcast.
 //
@@ -63,6 +67,7 @@ export default function Invitados() {
   }));
   // Los conductores primero: son los que sostienen todo lo demás.
   const lista = [...losConductores(), ...invitados];
+  const figuritas = getFiguritas();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -106,11 +111,11 @@ export default function Invitados() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="invitados" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span> Invitados
+          <div className="eyebrow reveal"> Invitados
           </div>
-          <h1>Las voces de la industria</h1>
+          <h1>Las <Palabra acto="suena">voces</Palabra> de la industria</h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
               {/* El texto ya no puede decir "los que pasaron por el podcast":
                   en esta lista están también los dos que lo conducen, y gente
@@ -125,6 +130,17 @@ export default function Invitados() {
           </p>
         </div>
       </section>
+
+      {figuritas.length ? (
+        <section className="section-p">
+          <Luz foto="cortina" funde de="50% 44% 60% 56% 92% 20%" />
+          <div className="wrap">
+            <h2>Lo dijeron en el mate</h2>
+            <p className="lead">Cada figurita tiene atrás una frase del invitado. Dalas vuelta.</p>
+            <Figuritas lista={figuritas} />
+          </div>
+        </section>
+      ) : null}
 
       <section className="section-p" data-accent="blue">
         <div className="wrap">

@@ -4,6 +4,8 @@ import Footer from "../../components/Footer";
 import { getEventos, yaPaso } from "../../lib/agenda";
 import { SITE, STATS, fechaCorta } from "../../lib/site";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/agenda/destacado" },
@@ -160,15 +162,13 @@ export default async function Destacado() {
       </div>
 
       <section className="page-top" data-accent="magenta">
+        <Escena de="imperdibles" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/agenda">Agenda</Link> / Destacado
           </div>
           <h1>
-            Tu evento arriba de todo,{" "}
-            <br />
-            todo el mes.
+            Tu evento <Palabra acto="sube">arriba</Palabra> de todo, todo el mes.
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             {publicados > 0

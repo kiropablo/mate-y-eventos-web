@@ -2,6 +2,8 @@ import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import SalidaLink from "../components/SalidaLink";
 import { SITE, LINKS } from "../lib/site";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 // La dirección a la que mandan los videos.
 //
@@ -76,13 +78,12 @@ export default function Escuchar() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="episodios" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Escuchar
+          <div className="eyebrow reveal">Escuchar
           </div>
           <h1>
-            Elegí dónde <br />
-            escucharlo.
+            Elegí dónde <Palabra acto="suena">escucharlo.</Palabra>
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Mate y Eventos, el podcast de la industria de eventos en

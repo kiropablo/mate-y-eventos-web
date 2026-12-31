@@ -5,6 +5,8 @@ import { getArticulos, formatFecha } from "../lib/articulos";
 import { SITE } from "../lib/site";
 import { cortesDeEje } from "../lib/ejes";
 import { jsonLdSeguro } from "../lib/jsonld";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/articulos" },
@@ -51,14 +53,14 @@ export default function Articulos() {
       </div>
 
       <section className="page-top" data-accent="magenta">
+        <Escena de="articulos" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Artículos
+          <div className="eyebrow reveal">Artículos
           </div>
           <h1>
-            Artículos sobre producción{" "}
-            <br />
-            y negocio de eventos
+            <span className="linea">Artículos sobre</span>{" "}
+            <span className="linea">producción y</span>{" "}
+            <Palabra acto="sube">negocio</Palabra> de eventos
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             <strong>Lo que el episodio deja para leer.</strong> Cada
@@ -73,10 +75,11 @@ export default function Articulos() {
           {/* Los cuatro ejes, arriba de la grilla. Sin esto las landings por
               tema quedan huérfanas: solo se llega por el sitemap. */}
           {ejes.length > 1 ? (
-            <div className="ag-chips" style={{ marginBottom: "34px" }}>
-              {ejes.map((c) => (
-                <Link key={c.slug} href={c.url} className="chip">
-                  {c.titulo} ({c.articulos.length})
+            /* Cada eje se escribe del tamaño de lo que tiene adentro. */
+            <div className="ejes">
+              {[...ejes].sort((a, b) => b.articulos.length - a.articulos.length).map((c) => (
+                <Link key={c.slug} href={c.url} style={{ "--n": +Math.sqrt(c.articulos.length / Math.max(...ejes.map((e) => e.articulos.length))).toFixed(3) }}>
+                  {c.titulo} <span>({c.articulos.length})</span>
                 </Link>
               ))}
             </div>

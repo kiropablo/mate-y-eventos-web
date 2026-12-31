@@ -1,9 +1,11 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import { useEffect, useMemo, useState } from "react";
 import Destaque from "./Destaque";
 import Link from "next/link";
-import { TIPO_COLOR, MESES_LARGO, pasaFiltros, pelado } from "../lib/agenda";
+import { MESES_LARGO, pasaFiltros, pelado } from "../lib/agenda";
+import { Forma } from "../components/Escena";
 
 // Agenda con dos vistas — lista compacta y calendario — que comparten
 // los mismos filtros (tipo, país, provincia y fecha puntual).
@@ -15,7 +17,7 @@ import { TIPO_COLOR, MESES_LARGO, pasaFiltros, pelado } from "../lib/agenda";
 const HOY = new Date();
 const hoyISO = iso(HOY.getFullYear(), HOY.getMonth() + 1, HOY.getDate());
 
-export default function AgendaLista({ proximos, pasados }) {
+export default function AgendaLista({ proximos, pasados, children }) {
   const [vista, setVista] = useState("lista");
   const [tipos, setTipos] = useState([]);
   const [paises, setPaises] = useState([]);
@@ -53,7 +55,7 @@ export default function AgendaLista({ proximos, pasados }) {
     window.history.replaceState(
       null,
       "",
-      s ? `${window.location.pathname}?${s}` : window.location.pathname
+      (s ? `${window.location.pathname}?${s}` : window.location.pathname) + window.location.hash
     );
   }, [hidratado, vista, tipos, paises, provincias, fecha]);
 
@@ -169,8 +171,12 @@ export default function AgendaLista({ proximos, pasados }) {
 
   return (
     <>
+      <Horizonte eventos={proximosVisibles} alIr={() => flushSync(() => setVista("lista"))} />
+
+      {children}
+
       {/* Barra superior: vistas + acciones */}
-      <div className="ag-barra reveal">
+      <div className="ag-barra">
         <div className="ag-vistas" role="tablist" aria-label="Vista">
           <button
             role="tab"
@@ -211,7 +217,7 @@ export default function AgendaLista({ proximos, pasados }) {
       </div>
 
       {/* Filtros compartidos */}
-      <div className="ag-filtros reveal">
+      <div className="ag-filtros">
         <div className="ag-buscador">
           <input
             className="input ag-buscar"
@@ -232,7 +238,6 @@ export default function AgendaLista({ proximos, pasados }) {
                 aria-pressed={puesto}
                 onClick={() => alternarTipo(t)}
               >
-                <span className="dot" style={{ background: color(t) }} />
                 {t}
               </button>
             );
@@ -333,7 +338,7 @@ export default function AgendaLista({ proximos, pasados }) {
                   <img src={ev.imagen} alt="" className="ag-dest__logo" loading="lazy" />
                 ) : (
                   <span className="ag-dest__logo ag-dest__logo--vacio" aria-hidden>
-                    <span className="dot" style={{ background: color(ev.tipo) }} />
+                    <Forma de="recta" />
                   </span>
                 )}
                 <span className="ag-dest__nombre">{ev.nombre}</span>
@@ -402,7 +407,7 @@ export default function AgendaLista({ proximos, pasados }) {
               <div
                 className="ag-pasados__lista"
                 hidden={!verPasados}
-                style={{ marginTop: "22px", textAlign: "left" }}
+                
               >
                 <ListaCompacta eventos={pasadosVisibles} pasado />
               </div>
@@ -411,6 +416,63 @@ export default function AgendaLista({ proximos, pasados }) {
         </>
       )}
     </>
+  );
+}
+
+/* ---------- El horizonte: los meses que vienen, del alto de lo que traen ---------- */
+
+// Es el índice de la lista y el gráfico a la vez: cada mes es un link a su
+// tramo, y con los filtros puestos las barras se acomodan solas.
+// Los meses viven en la lista: si estaba puesto el calendario, se vuelve a ella.
+function Horizonte({ eventos, alIr }) {
+  const meses = useMemo(() => {
+    const cuenta = new Map();
+    for (const e of eventos) {
+      if (!e.fechaInicio || e.fechaInicio < hoyISO) continue;
+      const k = e.fechaInicio.slice(0, 7);
+      cuenta.set(k, (cuenta.get(k) || 0) + 1);
+    }
+    const lista = [];
+    let [a, m] = hoyISO.split("-").map(Number);
+    for (let i = 0; i < 13; i++) {
+      const k = `${a}-${String(m).padStart(2, "0")}`;
+      lista.push({ k, n: cuenta.get(k) || 0, m, a });
+      m += 1;
+      if (m > 12) { m = 1; a += 1; }
+    }
+    return lista;
+  }, [eventos]);
+  const pico = Math.max(1, ...meses.map((x) => x.n));
+  const sinFecha = eventos.filter((e) => !e.fechaInicio).length;
+
+  return (
+    <nav className="horizonte crece" aria-label="Ir a un mes de la agenda">
+      <ol style={{ "--n": meses.length }}>
+        {meses.map((x, i) => {
+          const adentro = (
+            <>
+              <b>{x.n || ""}</b>
+              <i style={{ "--h": +(x.n / pico).toFixed(3), "--i": i }} />
+              <span>{MESES_LARGO[x.m - 1].slice(0, 3).toLowerCase()}</span>
+            </>
+          );
+          return (
+            <li key={x.k} className={x.n === pico && x.n > 1 ? "pico" : undefined}>
+              {x.n ? (
+                <a href={`#m-${x.k}`} onClick={alIr} aria-label={`${MESES_LARGO[x.m - 1]} ${x.a}: ${x.n}`}>{adentro}</a>
+              ) : (
+                <span className="vacio" aria-hidden="true">{adentro}</span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {sinFecha > 0 ? (
+        <a className="horizonte__sin" href="#m-por-anunciar" onClick={alIr}>
+          {sinFecha} todavía sin fecha
+        </a>
+      ) : null}
+    </nav>
   );
 }
 
@@ -448,7 +510,7 @@ function ListaCompacta({ eventos, pasado = false }) {
   return (
     <div className="ag-meses">
       {grupos.map(([clave, lista]) => (
-        <section key={clave}>
+        <section key={clave} id={pasado ? undefined : `m-${clave}`} className="ag-tramo">
           <h2 className="ag-mes">
             {clave === "en-curso"
               ? "Sucediendo ahora"
@@ -463,15 +525,11 @@ function ListaCompacta({ eventos, pasado = false }) {
                 key={ev.slug}
                 className={pasado ? "ag-fila ag-fila--pasado" : "ag-fila"}
               >
-                <span className="ag-fila__fecha">
+                <span className={ev.fechaInicio && diaCorto(ev).length > 6 ? "ag-fila__fecha ag-fila__fecha--largo" : "ag-fila__fecha"}>
                   {ev.fechaInicio ? diaCorto(ev) : "—"}
                 </span>
                 <span className="ag-fila__cuerpo">
                   <span className="ag-fila__nombre">
-                    <span
-                      className="dot"
-                      style={{ background: color(ev.tipo) }}
-                    />
                     {!pasado ? (
                       <Destaque destacado={ev.destacado} pago={ev.destacadoPago} />
                     ) : null}
@@ -485,7 +543,7 @@ function ListaCompacta({ eventos, pasado = false }) {
                       </span>
                     ) : null}
                   </span>
-                  <span className="ag-fila__meta">
+                  <span className="ag-fila__meta" data-tipo={ev.tipo || undefined}>
                     {[ev.ciudad || ev.provincia, ev.pais]
                       .filter(Boolean)
                       .join(", ")}
@@ -546,7 +604,6 @@ function Calendario({ eventos, mesInicial, onDia }) {
   for (let i = 0; i < arranque; i++) celdas.push(null);
   for (let d = 1; d <= dias; d++) celdas.push(d);
 
-  const tiposDelMes = unicos([...porDia.values()].flat().map((e) => e.tipo));
 
   return (
     <div className="cal">
@@ -608,11 +665,7 @@ function Calendario({ eventos, mesInicial, onDia }) {
               {conEventos && (
                 <span className="cal-dots">
                   {del.slice(0, MAX_DOTS).map((e, j) => (
-                    <span
-                      key={j}
-                      className="dot"
-                      style={{ background: color(e.tipo) }}
-                    />
+                    <i key={j} />
                   ))}
                 </span>
               )}
@@ -622,25 +675,12 @@ function Calendario({ eventos, mesInicial, onDia }) {
         })}
       </div>
 
-      {tiposDelMes.length > 0 && (
-        <div className="cal-leyenda">
-          {tiposDelMes.map((t) => (
-            <span key={t}>
-              <span className="dot" style={{ background: color(t) }} />
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
 
 /* ---------- Helpers ---------- */
 
-function color(tipo) {
-  return TIPO_COLOR[tipo] || "#9aa3b2";
-}
 
 // ¿El valor está en la lista de elegidos? (sin distinguir acentos)
 // pelado() viene de lib/agenda para no tener dos criterios distintos dando

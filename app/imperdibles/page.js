@@ -6,6 +6,8 @@ import { metaEdicion, schemaEdicion } from "./comun";
 import { getEventos, edicionesImperdibles, mesLargo } from "../lib/agenda";
 import { SITE } from "../lib/site";
 import { jsonLdSeguro } from "../lib/jsonld";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 export const revalidate = 3600;
 
@@ -44,18 +46,14 @@ export default async function Imperdibles() {
       </div>
 
       <section className="page-top" data-accent="magenta">
+        <Escena de="imperdibles" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Imperdibles
+          <div className="eyebrow reveal">Imperdibles
           </div>
           <h1>
-            Los imperdibles
+            Los <Palabra acto="manda">imperdibles</Palabra>
             {ultima ? (
-              <>
-                {" "}
-                <br />
-                de {mesLargo(ultima.mes)}.
-              </>
+              <> de {mesLargo(ultima.mes)}.</>
             ) : (
               " del mes."
             )}

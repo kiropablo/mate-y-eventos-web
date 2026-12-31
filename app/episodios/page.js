@@ -6,6 +6,9 @@ import SpotifyButton from "../components/SpotifyButton";
 import { getEpisodes, formatDate, partirTitulo } from "../lib/youtube";
 import { getArticulos } from "../lib/articulos";
 import { LINKS } from "../lib/site";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
+import { PORTADAS } from "../lib/portadas";
 
 export const metadata = {
   alternates: { canonical: "/episodios" },
@@ -34,14 +37,12 @@ export default async function Episodios() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="episodios" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Episodios
+          <div className="eyebrow reveal">Episodios
           </div>
           <h1>
-            Episodios del podcast de{" "}
-            <br />
-            la industria de eventos
+            <Palabra acto="suena">Episodios</Palabra> del podcast de la industria de eventos
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             <strong>Nuevo capítulo cada miércoles.</strong> Conversaciones
@@ -85,13 +86,11 @@ export default async function Episodios() {
           <section
             className="section-p"
             data-accent="blue"
-            style={{ paddingBottom: "clamp(50px,9vh,90px)" }}
           >
             <div className="wrap">
-              <div className="eyebrow reveal">
-                <span className="n">01</span>Último episodio
+              <div className="eyebrow reveal">Último episodio
               </div>
-              <div className="ep-featured reveal" style={{ marginTop: "22px" }}>
+              <div className="ep-featured">
                 <EpisodePlayer
                   id={featured.id}
                   title={featured.title}
@@ -136,23 +135,21 @@ export default async function Episodios() {
             <section
               className="section-p"
               data-accent="blue"
-              style={{ paddingTop: 0 }}
             >
               <div className="wrap">
-                <div className="eyebrow reveal">
-                  <span className="n">02</span>Anteriores
+                <div className="eyebrow reveal">Anteriores
                 </div>
-                <div className="ep-grid" style={{ marginTop: "34px" }}>
+                <div className="ep-grid">
                   {rest.map((ep) => (
-                    <article className="ep-card reveal" key={ep.id}>
+                    <article className="ep-card" key={ep.id}>
                       <Link
                         href={`/episodios/${ep.id}`}
-                        className="ep-media ep-facade"
+                        className={PORTADAS[ep.id] ? "ep-media ep-facade" : "ep-media ep-facade ep-facade--vieja"}
                         aria-label={ep.title}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={ep.thumb}
+                          src={PORTADAS[ep.id]?.tapa || ep.thumb}
                           alt={`Miniatura del episodio: ${ep.title}`}
                           loading="lazy"
                         />

@@ -8,6 +8,7 @@ import {
   getEventos,
   getEventoPorSlugViejo,
   formatRango,
+  hoyISO,
   yaPaso,
   youtubeId,
   partirLinea,
@@ -24,6 +25,10 @@ import EnTuCalendario from "./EnTuCalendario";
 import InvitacionAlPodcast from "../../components/InvitacionAlPodcast";
 import { getEpisodes } from "../../lib/youtube";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
+import Faltan from "../../components/Faltan";
+import FechaGrande, { TiraDeDias, finDe } from "../../components/FechaGrande";
 
 export const revalidate = 3600;
 
@@ -305,10 +310,12 @@ export default async function Evento({ params }) {
         <SiteNav />
       </div>
 
-      <section className="page-top" data-accent="blue">
+      <section className={`page-top ficha${pasado ? " ficha--pasada" : ""}`} data-accent="blue">
+        <Escena de="ficha" />
         <div className="wrap">
+        <div className="ficha__cab">
+        <div className="ficha__texto">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/agenda">Agenda</Link>
             {ev.tipo ? (
               <>
@@ -331,7 +338,7 @@ export default async function Evento({ params }) {
               priority
             />
           ) : null}
-          <h1>{ev.nombre}</h1>
+          <h1 className={talle(ev.nombre)}>{ev.nombre}</h1>
           {ev.verificado && (
             <Link className="sello reveal" href="/agenda/verificado">
               <span className="sello__tilde" aria-hidden>
@@ -346,16 +353,37 @@ export default async function Evento({ params }) {
             </Link>
           )}
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
-            <strong>{formatRango(ev)}</strong>
-            {ev.estadoFechas !== "Confirmadas" ? " (a confirmar)" : ""}
-            {pasado ? " — edición pasada" : ""}
-            {lugar ? (
+            {ev.fechaInicio ? (
               <>
-                <br />
-                {lugar}
+                <strong>{formatRango(ev)}</strong>
+                {ev.estadoFechas !== "Confirmadas" ? " (a confirmar)" : ""}
+                {pasado ? " — edición pasada" : ""}
               </>
             ) : null}
+            {ev.fechaInicio && lugar ? <br /> : null}
+            {lugar}
           </p>
+          {ev.fechaInicio ? <Faltan desde={ev.fechaInicio} hasta={finDe(ev)} /> : null}
+        </div>
+        {ev.fechaInicio ? (
+          <FechaGrande ev={ev} />
+        ) : (
+          /* Sin fecha anunciada, la respuesta es esa y va igual de grande. El
+             pedido de aviso sube acá, pegado a la pregunta: es lo único que
+             esta visita puede hacer y estaba al pie de la página. */
+          <div className="sinfecha">
+            <p className="sinfecha__txt">
+              Fechas por <Palabra acto="apaga">anunciar</Palabra>
+            </p>
+            <p className="sinfecha__nota">
+              {ev.estadoFechas !== "Confirmadas" ? " (a confirmar)" : ""}
+              {pasado ? " — edición pasada" : ""}
+            </p>
+            {!pasado && <AvisameDeLaFecha slug={ev.slug} nombre={nombreConAnio(ev)} />}
+          </div>
+        )}
+        </div>
+        {ev.fechaInicio ? <TiraDeDias ev={ev} hoy={hoyISO()} /> : null}
         </div>
       </section>
 
@@ -516,12 +544,6 @@ export default async function Evento({ params }) {
             </section>
           ) : null}
 
-          {/* Sin fecha anunciada no hay nada que hacer en esta página: la
-              persona vino a preguntar cuándo es y la respuesta no existe
-              todavía. Ofrecerle avisarle es contestarle más tarde. */}
-          {!ev.fechaInicio && !pasado && (
-            <AvisameDeLaFecha slug={ev.slug} nombre={nombreConAnio(ev)} />
-          )}
 
           {/* La suscripción al calendario, el mismo bloque en todas las
               fichas: el calendario le sirve igual al público general y al
@@ -589,6 +611,13 @@ export default async function Evento({ params }) {
       <Footer />
     </>
   );
+}
+
+// El título se achica con lo largo del nombre: hay eventos de cuatro letras y
+// de noventa.
+function talle(nombre) {
+  const n = String(nombre).length;
+  return n <= 16 ? "t-xl" : n <= 34 ? "t-l" : n <= 60 ? "t-m" : "t-s";
 }
 
 // Una línea de texto que puede traer "Etiqueta: valor" y/o una URL.

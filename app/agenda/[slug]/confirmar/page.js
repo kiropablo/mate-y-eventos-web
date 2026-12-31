@@ -7,6 +7,7 @@ import { firmaValida } from "../../../lib/firma";
 import { llegamosADifundir, DIAS_PARA_DIFUNDIR } from "../../../lib/semana";
 import { SITE } from "../../../lib/site";
 import Confirmar from "./Confirmar";
+import "../../../interno.css";
 
 // La página donde el organizador confirma su ficha.
 //

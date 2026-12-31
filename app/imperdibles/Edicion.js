@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatRango, mesLargo, TIPO_COLOR } from "../lib/agenda";
+import { formatRango, mesLargo, } from "../lib/agenda";
 
 // Una edición mensual de los imperdibles. La usan la página principal
 // (que muestra la última) y la de cada mes del archivo.
@@ -18,13 +18,9 @@ export default function Edicion({ edicion, otras = [] }) {
           <article
             className="imp-card reveal"
             key={ev.slug}
-            style={{ transitionDelay: `${Math.min(i, 5) * 0.06}s` }}
-          >
+                      >
+            <span className="imp-card__dia" aria-hidden="true">{ev.fechaInicio ? Number(ev.fechaInicio.slice(8, 10)) : "?"}</span>
             <div className="imp-card__cab">
-              <span
-                className="dot"
-                style={{ background: TIPO_COLOR[ev.tipo] || "#9aa3b2" }}
-              />
               <span className="imp-card__tipo">{ev.tipo}</span>
               {ev.verificado ? (
                 <span
@@ -63,7 +59,7 @@ export default function Edicion({ edicion, otras = [] }) {
         ))}
       </div>
 
-      <section className="sem-bloque reveal" style={{ marginTop: "44px" }}>
+      <section className="sem-bloque reveal" style={{ marginTop: "clamp(64px, 8vw, 120px)" }}>
         <h2 className="ag-mes">Cómo elegimos estos</h2>
         <p className="sem-nota">
           De los eventos del mes elegimos unos pocos y contamos por qué. No es

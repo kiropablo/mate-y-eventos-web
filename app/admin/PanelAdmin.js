@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import FotoInvitado from "./FotoInvitado";
+import FrasesFiguritas from "./FrasesFiguritas";
 
-const CSS = `
+export const CSS = `
 .adm{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:40px clamp(20px,4vw,40px) 90px}
 .adm-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 .adm-top h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem)}
@@ -1299,7 +1300,9 @@ export default function PanelAdmin({
               ? "Invitados"
               : seccion === "glosario"
                 ? "Glosario"
-                : seccion === "mensaje"
+                : seccion === "figuritas"
+                  ? "Figuritas"
+                  : seccion === "mensaje"
                   ? "Mensaje de primer contacto"
                   : "Organizadores"}
         </h1>
@@ -1315,7 +1318,9 @@ export default function PanelAdmin({
             ? `${invs.length} fichas · ${borradoresInv} sin revisar. Antes de publicar, mirá que el nombre y el rol sean los de la persona: la frase de origen está en cada ficha.`
             : seccion === "glosario"
               ? `${glo.length} términos · ${borradoresGlo} sin revisar`
-              : seccion === "mensaje"
+              : seccion === "figuritas"
+                ? "La frase de atrás de cada figurita, en la página de Invitados. Tiene que ser textual: lo que el invitado dijo en el episodio."
+                : seccion === "mensaje"
                 ? "El mail que sale la primera vez que le escribimos a un organizador"
                 : `${orgs.length} eventos en la base · ${listos} con mail listos para escribir · ${sinContactar} sin verificar`}
       </div>
@@ -1366,6 +1371,14 @@ export default function PanelAdmin({
         >
           Mensaje
           {hayCambios ? <span>sin guardar</span> : null}
+        </button>
+        <button
+          type="button"
+          className="adm-tab"
+          data-on={seccion === "figuritas" ? "si" : "no"}
+          onClick={() => setSeccion("figuritas")}
+        >
+          Figuritas
         </button>
         {/* El newsletter es una pagina aparte y no una pestaña: no comparte
             nada con estas y este archivo se toca seguido. Pero tenia que
@@ -1955,6 +1968,8 @@ export default function PanelAdmin({
             );
           })}
         </div>
+      ) : seccion === "figuritas" ? (
+        <FrasesFiguritas />
       ) : seccion === "mensaje" ? (
         <>
           {/* Cuál de los dos mails se está editando. Son circuitos distintos:

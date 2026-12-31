@@ -15,6 +15,7 @@ import { linkDelFormulario } from "../lib/firma";
 import { listarOrganizadoresParaPanel } from "../lib/organizadores-admin";
 import LoginAdmin from "./LoginAdmin";
 import PanelAdmin from "./PanelAdmin";
+import "../interno.css";
 
 // Página interna: no se cachea y no se indexa.
 export const dynamic = "force-dynamic";

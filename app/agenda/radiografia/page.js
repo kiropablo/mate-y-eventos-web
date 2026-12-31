@@ -6,6 +6,8 @@ import { radiografia } from "../../lib/radiografia";
 import { migas } from "../../lib/migas";
 import { SITE, fechaCorta } from "../../lib/site";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
 
 // Los números de la agenda, publicados.
 //
@@ -72,6 +74,7 @@ export default async function Radiografia() {
           <SiteNav />
         </div>
         <section className="page-top" data-accent="celeste">
+        <Escena de="numeros" />
           <div className="wrap">
             <h1>Radiografía de la agenda</h1>
             <p className="lead reveal">
@@ -160,15 +163,13 @@ export default async function Radiografia() {
       </div>
 
       <section className="page-top" data-accent="celeste">
+        <Escena de="numeros" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/agenda">Agenda</Link> / Radiografía
           </div>
           <h1>
-            Radiografía de la agenda{" "}
-            <br />
-            de eventos
+            <Palabra acto="escanea">Radiografía</Palabra> de la agenda de eventos
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Cuántos eventos hay por mes, qué tipos concentran, dónde se hacen y
@@ -209,16 +210,11 @@ export default async function Radiografia() {
               los {r.sinFecha} que todavía no anunciaron fecha no están en
               ningún mes. Las tres cifras suman los {r.total} de arriba.
             </p>
-            <div className="radio-barras">
+            <div className="radio-barras crece">
               {r.porMes.map((m) => (
-                <div className="radio-barra" key={m.mes}>
-                  <span className="radio-barra__mes">{m.nombre}</span>
-                  <span className="radio-barra__pista">
-                    <span
-                      className="radio-barra__valor"
-                      style={{ width: `${Math.round((m.n / r.pico) * 100)}%` }}
-                    />
-                  </span>
+                <div className={m.n === r.pico ? "radio-barra pico" : "radio-barra"} key={m.mes} style={{ "--h": +(m.n / r.pico).toFixed(3) }}>
+                  <span className="radio-barra__mes">{m.nombre.slice(0, 3)}<span>{m.nombre.slice(3)}</span></span>
+                  <i className="radio-barra__valor" />
                   <span className="radio-barra__n">{m.n}</span>
                 </div>
               ))}
@@ -227,9 +223,9 @@ export default async function Radiografia() {
 
           <section className="sem-bloque reveal">
             <h2 className="ag-mes">Qué tipo de eventos son</h2>
-            <div className="ag-tabla">
+            <div className="medida crece">
               {r.porTipo.map((t) => (
-                <div className="ag-fila" key={t.valor}>
+                <div className="ag-fila" key={t.valor} style={{ "--n": +(t.n / r.porTipo[0].n).toFixed(3) }}>
                   <span className="ag-fila__fecha">{t.n}</span>
                   <span className="ag-fila__cuerpo">
                     <span className="ag-fila__nombre">{t.valor}</span>
@@ -244,9 +240,9 @@ export default async function Radiografia() {
 
           <section className="sem-bloque reveal">
             <h2 className="ag-mes">Dónde se hacen</h2>
-            <div className="ag-tabla">
+            <div className="medida crece">
               {r.porPais.map((p) => (
-                <div className="ag-fila" key={p.valor}>
+                <div className="ag-fila" key={p.valor} style={{ "--n": +(p.n / r.porPais[0].n).toFixed(3) }}>
                   <span className="ag-fila__fecha">{p.n}</span>
                   <span className="ag-fila__cuerpo">
                     <span className="ag-fila__nombre">{p.valor}</span>
@@ -303,9 +299,14 @@ export default async function Radiografia() {
                 solo si tiene al menos {r.minimoCasos} casos medibles: con
                 menos no es una medida, es una anécdota.
               </p>
-              <div className="ag-tabla">
+              <div className="duran crece">
                 {r.porDuracion.map((d) => (
                   <div className="ag-fila" key={d.tipo}>
+                    <span className="duran__dias" aria-hidden="true">
+                      {Array.from({ length: Math.ceil(d.mediana) }, (_, k) => (
+                        <i key={k} style={{ "--i": k, ...(k + 1 > d.mediana ? { width: `calc(var(--d)*${d.mediana - k})` } : {}) }} />
+                      ))}
+                    </span>
                     <span className="ag-fila__fecha">{d.mediana}</span>
                     <span className="ag-fila__cuerpo">
                       <span className="ag-fila__nombre">{d.tipo}</span>

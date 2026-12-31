@@ -2,6 +2,8 @@ import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import { SITE, LINKS } from "../lib/site";
 import FormContacto from "./FormContacto";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/contacto" },
@@ -18,11 +20,11 @@ export default function Contacto() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="contacto" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Contacto
+          <div className="eyebrow reveal">Contacto
           </div>
-          <h1>Hablemos.</h1>
+          <h1><Palabra acto="abre" tope="4.6em">Hablemos.</Palabra></h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Elegí el camino que corresponda y te respondemos lo antes posible.
           </p>
@@ -37,8 +39,7 @@ export default function Contacto() {
           <FormContacto email={SITE.email} />
 
           <div style={{ marginTop: "48px" }}>
-            <div className="eyebrow reveal">
-              <span className="n">01</span>Seguinos
+            <div className="eyebrow reveal">Seguinos
             </div>
             <div className="link-list">
               <a

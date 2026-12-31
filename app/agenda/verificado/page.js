@@ -5,6 +5,8 @@ import ArmarSnippet from "./ArmarSnippet";
 import { getEventos, formatRango, mesLargo } from "../../lib/agenda";
 import { SITE } from "../../lib/site";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/agenda/verificado" },
@@ -126,15 +128,13 @@ export default async function Verificado() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="contacto" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/agenda">Agenda</Link> / Verificado
           </div>
           <h1>
-            Qué significa{" "}
-            <br />
-            el sello Verificado.
+            Qué significa el sello <Palabra acto="sella">Verificado.</Palabra>
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Que hablamos con quien organiza el evento y confirmó, uno por uno,

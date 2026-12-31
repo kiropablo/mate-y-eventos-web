@@ -20,6 +20,8 @@ import {
   personasMencionadas,
 } from "../../lib/menciones";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import { PIEZAS } from "../../lib/piezas";
 
 export const revalidate = 3600;
 
@@ -190,7 +192,8 @@ export default function Articulo({ params }) {
         <SiteNav />
       </div>
 
-      <section className="page-top" data-accent="magenta" style={{ paddingBottom: 0 }}>
+      <section className="page-top page-top--art" data-accent="magenta">
+        <Escena de="articulos" />
         <div className="wrap">
           <Link href="/articulos" className="ep-back">
             ← Todos los artículos
@@ -219,14 +222,23 @@ export default function Articulo({ params }) {
         </div>
       </section>
 
-      <section className="section-p" data-accent="magenta" style={{ paddingTop: "40px" }}>
-        <div className="wrap">
+      <section className="section-p" data-accent="magenta">
+        <div className="wrap art-lectura">
+          {/* El mate se va llenando mientras se lee, y con el último renglón
+              queda servido. */}
+          <svg className="cebado" viewBox="120 60 360 480" aria-hidden="true">
+            <defs>
+              <clipPath id="mate"><path d={PIEZAS.m.d[0]} /></clipPath>
+            </defs>
+            <g clipPath="url(#mate)"><rect className="cebado__agua" x="118" y="58" width="364" height="484" /></g>
+            <path className="cebado__borde" d={PIEZAS.m.d[0]} />
+          </svg>
           <div className="art-col">
             <ArticuloCuerpo markdown={cuerpoConEnlaces} />
 
             {art.preguntas.length ? (
               <div className="art-faq">
-                <div className="eyebrow" style={{ marginBottom: "22px" }}>
+                <div className="eyebrow">
                   Preguntas frecuentes
                 </div>
                 {art.preguntas.map((q, i) => (

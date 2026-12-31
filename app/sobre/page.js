@@ -2,6 +2,8 @@ import Link from "next/link";
 import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import { SITE, LINKS } from "../lib/site";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/sobre" },
@@ -30,13 +32,21 @@ export default function Sobre() {
         <SiteNav />
       </div>
 
-      <section className="page-top" data-accent="blue">
+      <section className="page-top page-top--caras sala">
+        <Escena de="sobre" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Sobre el proyecto
+          <div className="hero__caras" aria-hidden="true">
+            <picture>
+              <source media="(max-width:820px)" srcSet="/marca/pablo-y-alexis-celu.webp" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/marca/pablo-y-alexis.webp" width={1500} height={922} alt="" fetchPriority="high" />
+            </picture>
+          </div>
+          <span className="sala__luz" aria-hidden="true" />
+          <div className="eyebrow reveal">Sobre el proyecto
           </div>
           <h1>
-            Mate y Eventos: un medio <br />hecho desde adentro de la industria
+            Mate y Eventos: un medio hecho desde <Palabra acto="entra">adentro</Palabra> de la industria
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             {SITE.name} nace de años viviendo los eventos desde el backstage, y
@@ -47,10 +57,9 @@ export default function Sobre() {
 
       <section className="section-p" data-accent="blue">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">01</span>Qué es
+          <div className="eyebrow reveal">Qué es
           </div>
-          <h2 className="clip" style={{ margin: "14px 0 20px" }}>
+          <h2>
             El podcast de la industria.
           </h2>
           <p className="body reveal">
@@ -61,7 +70,7 @@ export default function Sobre() {
             y el lado humano del rubro.
           </p>
 
-          <div className="grid" style={{ marginTop: "54px" }}>
+          <div className="grid">
             <article className="card reveal">
               <h3>Propósito</h3>
               <p>
@@ -89,10 +98,9 @@ export default function Sobre() {
 
       <section className="section-p" data-accent="blue">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">02</span>Lo que defendemos
+          <div className="eyebrow reveal">Lo que defendemos
           </div>
-          <h2 className="clip" style={{ margin: "14px 0 20px" }}>
+          <h2>
             Valores.
           </h2>
           <div className="grid">
@@ -112,16 +120,15 @@ export default function Sobre() {
 
       <section className="section-p" data-accent="magenta">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">03</span>Los creadores
+          <div className="eyebrow reveal">Los creadores
           </div>
-          <h2 className="clip" style={{ margin: "14px 0 20px" }}>
+          <h2>
             Quiénes están detrás.
           </h2>
 
           <div className="hosts">
             <article className="reveal">
-              <div className="host__photo">
+              <div className="host__photo sala"><span className="sala__luz" aria-hidden="true" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/pablo.jpg" alt="Pablo Quiroga" />
               </div>
@@ -150,7 +157,7 @@ export default function Sobre() {
             </article>
 
             <article className="reveal" style={{ transitionDelay: ".1s" }}>
-              <div className="host__photo">
+              <div className="host__photo sala"><span className="sala__luz" aria-hidden="true" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/alexis.jpg" alt="Alexis Vidal" />
               </div>

@@ -5,6 +5,7 @@ import { getInvitado } from "../../../lib/invitados";
 import { firmaInvitadoValida } from "../../../lib/firma";
 import { filasDe } from "../../../lib/campos-invitado";
 import ConfirmarInvitado from "./ConfirmarInvitado";
+import "../../../interno.css";
 
 // Donde el invitado revisa su ficha antes de que se publique.
 //

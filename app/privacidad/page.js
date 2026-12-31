@@ -1,6 +1,7 @@
 import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import { SITE } from "../lib/site";
+import Escena from "../components/Escena";
 
 export const metadata = {
   alternates: { canonical: "/privacidad" },
@@ -22,12 +23,12 @@ export default function Privacidad() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="legal" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Privacidad
+          <div className="eyebrow reveal">Privacidad
           </div>
           <h1>
-            Política de <br />privacidad.
+            Política de privacidad.
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             La versión corta: no usamos cookies de seguimiento, no te
@@ -38,7 +39,7 @@ export default function Privacidad() {
       </section>
 
       <section className="section-p" data-accent="blue">
-        <div className="wrap">
+        <div className="wrap legal">
           <h2 className="ag-mes">Quiénes somos</h2>
           <p style={S}>
             Mate y Eventos es un medio sobre la industria de eventos en

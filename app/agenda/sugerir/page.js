@@ -1,6 +1,8 @@
 import SiteNav from "../../components/SiteNav";
 import Footer from "../../components/Footer";
 import FormSugerir from "./FormSugerir";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/agenda/sugerir" },
@@ -17,11 +19,11 @@ export default function Sugerir() {
       </div>
 
       <section className="page-top" data-accent="magenta">
+        <Escena de="contacto" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Agenda
+          <div className="eyebrow reveal">Agenda
           </div>
-          <h1>Sugerí un evento.</h1>
+          <h1><Palabra acto="entra">Sugerí</Palabra> un evento.</h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             ¿Falta un congreso, una expo, un festival? Contanos cuál. El equipo
             editorial lo revisa, lo completa y lo publica en la agenda.

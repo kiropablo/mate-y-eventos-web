@@ -4,6 +4,7 @@ import ArticuloCuerpo from "../../../components/ArticuloCuerpo";
 import BotonImprimir from "../../../components/BotonImprimir";
 import { getArticulo, formatFecha } from "../../../lib/articulos";
 import { SITE } from "../../../lib/site";
+import "../../../interno.css";
 
 export const revalidate = 3600;
 

@@ -3,6 +3,8 @@ import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import { SITE, STATS, fechaCorta } from "../lib/site";
 import { PRECIO_MES, LUGARES } from "../agenda/destacado/page";
+import Escena, { Luz, Piezas } from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 const DESCRIPCION =
   "Sumá tu marca a Mate y Eventos y llegá a una audiencia específica de profesionales, productoras y agencias de la industria de eventos en LATAM.";
@@ -70,12 +72,12 @@ export default async function Sponsors() {
       </div>
 
       <section className="page-top" data-accent="magenta">
+        <Escena de="marcas" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Para marcas
+          <div className="eyebrow reveal">Para marcas
           </div>
           <h1>
-            Llegá a los que <br />deciden en eventos.
+            Llegá a los que <Palabra acto="manda">deciden</Palabra> en eventos.
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             No es una audiencia masiva y genérica: es una comunidad específica de
@@ -88,7 +90,6 @@ export default async function Sponsors() {
               hash deja el motivo ya elegido del otro lado. */}
           <Link
             className="btn reveal"
-            style={{ marginTop: "28px", transitionDelay: ".18s" }}
             href="/contacto#sponsoreo"
           >
             Quiero ser sponsor
@@ -97,12 +98,11 @@ export default async function Sponsors() {
       </section>
 
       {/* Métricas */}
-      <section className="nums" data-accent="magenta" style={{ paddingTop: 0 }}>
+      <section className="nums nums--chicos" data-accent="magenta">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">01</span>Alcance
+          <div className="eyebrow reveal">Alcance
           </div>
-          <h2 className="clip">Una audiencia que decide.</h2>
+          <h2>Una audiencia que decide.</h2>
           <p
             className="body reveal"
             style={{ transitionDelay: ".1s", marginTop: "16px" }}
@@ -209,20 +209,19 @@ export default async function Sponsors() {
       {/* Audiencia */}
       <section className="section-p" data-accent="magenta">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">02</span>A quién llegás
+          <div className="eyebrow reveal">A quién llegás
           </div>
-          <h2 className="clip" style={{ margin: "14px 0 20px" }}>
+          <h2>
             Precisión, no volumen.
           </h2>
-          <div className="grid">
+          <div className="nombres">
             {AUDIENCIA.map((a, i) => (
               <article
                 className="card reveal"
                 key={a}
                 style={{ transitionDelay: `${(i % 3) * 0.1}s` }}
               >
-                <h3 style={{ fontSize: "1.15rem" }}>{a}</h3>
+                <h3>{a}</h3>
               </article>
             ))}
           </div>
@@ -232,10 +231,9 @@ export default async function Sponsors() {
       {/* Formatos */}
       <section className="section-p" data-accent="magenta">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">03</span>Cómo sumarte
+          <div className="eyebrow reveal">Cómo sumarte
           </div>
-          <h2 className="clip" style={{ margin: "14px 0 20px" }}>
+          <h2>
             Formatos de sponsoreo.
           </h2>
           <div className="grid">
@@ -245,7 +243,7 @@ export default async function Sponsors() {
                 key={t}
                 style={{ transitionDelay: `${(i % 3) * 0.1}s` }}
               >
-                <h3 style={{ fontSize: "1.25rem" }}>
+                <h3>
                   {t}
                   {precio ? <span className="card__pronto">{precio}</span> : null}
                 </h3>
@@ -262,13 +260,13 @@ export default async function Sponsors() {
       </section>
 
       {/* Fundadores */}
-      <section className="cta" data-accent="magenta">
-        <div className="glowplate" aria-hidden="true" />
+      <section className="cta">
+        <Luz foto="set" funde de="40% 50% 72% 50% 92% 30%" />
+        <Piezas lista={[["bombilla", 1.0, "10%", null, 0.66, "70%", "min(30vw,150px)"], ["tres", 0.6, "20%"]]} />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">04</span>Programa fundador
+          <div className="eyebrow reveal">Programa fundador
           </div>
-          <h2 className="clip">Sé una de las primeras marcas.</h2>
+          <h2>Sé una de las primeras marcas.</h2>
           <p
             className="body reveal"
             style={{ transitionDelay: ".1s", marginTop: "18px" }}

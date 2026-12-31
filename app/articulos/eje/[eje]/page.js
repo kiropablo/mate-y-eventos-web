@@ -7,6 +7,7 @@ import { cortesDeEje, buscarEje } from "../../../lib/ejes";
 import { migas } from "../../../lib/migas";
 import { SITE } from "../../../lib/site";
 import { jsonLdSeguro } from "../../../lib/jsonld";
+import Escena from "../../../components/Escena";
 
 // Una página por eje editorial.
 //
@@ -89,15 +90,13 @@ export default function EjeDeArticulos({ params }) {
       </div>
 
       <section className="page-top" data-accent="magenta">
+        <Escena de="articulos" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/articulos">Artículos</Link> / {corte.titulo}
           </div>
           <h1>
-            Artículos sobre{" "}
-            <br />
-            {corte.frase}
+            Artículos sobre {corte.frase}
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             {corte.texto}

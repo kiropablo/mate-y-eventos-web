@@ -8,6 +8,8 @@ import {
   FOTO_ALTO,
 } from "../lib/formulario-invitados";
 import FormularioInvitado from "./FormularioInvitado";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 // El formulario que se le manda a alguien antes de entrevistarlo.
 //
@@ -49,11 +51,11 @@ export default function PaginaFormulario() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="contacto" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span> Antes de la entrevista
+          <div className="eyebrow reveal"> Antes de la entrevista
           </div>
-          <h1>Contanos un poco</h1>
+          <h1><Palabra acto="abre">Contanos</Palabra> un poco</h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Esto lo leemos nosotros dos antes de grabar, para no hacerte
             preguntas obvias y aprovechar la charla. Nada de lo que escribas aquí

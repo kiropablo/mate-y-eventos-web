@@ -12,6 +12,8 @@ import {
 } from "../../lib/enlaces";
 import { SITE } from "../../lib/site";
 import { jsonLdSeguro } from "../../lib/jsonld";
+import Escena from "../../components/Escena";
+import Palabra from "../../components/Palabra";
 
 export const revalidate = 3600;
 
@@ -48,6 +50,32 @@ export function generateMetadata({ params }) {
     },
   };
 }
+
+// Los términos que se pueden mostrar, se muestran: la palabra hace lo que
+// quiere decir. El resto entra como todas.
+const ACTO = {
+  blackout: "enciende",
+  "cabezas-moviles": "gira",
+  seguidor: "escanea",
+  barrida: "corre",
+  escalamiento: "sube",
+  montaje: "sube",
+  "sonido-binaural": "suena",
+  backline: "suena",
+  retorno: "repite",
+  rigger: "baja",
+  timing: "late",
+  "minuto-cero": "late",
+  tanda: "repite",
+  "warm-up": "sube",
+  "el-evento-manda": "manda",
+  "check-verde": "sella",
+  "caja-espacio-tipo-caja": "aprieta",
+  mapping: "escanea",
+  "corte-duro-cuchilla-y-fader": "apaga",
+  "dar-puerta": "abre",
+  "green-washing": "apaga",
+};
 
 export default function Termino({ params }) {
   const t = getTermino(params.slug);
@@ -146,14 +174,14 @@ export default function Termino({ params }) {
         <SiteNav />
       </div>
 
-      <section className="page-top" data-accent="blue">
+      <section className="page-top page-top--termino" data-acto={ACTO[t.slug]}>
+        <Escena de="termino" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/glosario">Glosario</Link>
             {t.eje ? ` / ${t.eje}` : ""}
           </div>
-          <h1>{t.termino}</h1>
+          <h1><Palabra acto={ACTO[t.slug] || "parejo"} tope="4.2em" entera>{t.termino}</Palabra></h1>
           {t.alias.length > 0 && (
             <p className="glo-alias reveal">
               También se dice: {t.alias.join(" · ")}

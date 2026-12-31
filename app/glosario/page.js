@@ -5,6 +5,8 @@ import BuscadorGlosario from "./BuscadorGlosario";
 import { getTerminos } from "../lib/glosario";
 import { SITE } from "../lib/site";
 import { jsonLdSeguro } from "../lib/jsonld";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/glosario" },
@@ -81,14 +83,12 @@ export default function Glosario() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="glosario" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Glosario
+          <div className="eyebrow reveal">Glosario
           </div>
           <h1>
-            Glosario de la{" "}
-            <br />
-            industria de eventos
+            <Palabra acto="abre">Glosario</Palabra> de la industria de eventos
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Rider técnico, backline, contra rider, photo opportunity. El vocabulario que en la industria

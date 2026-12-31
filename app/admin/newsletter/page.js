@@ -3,6 +3,7 @@ import LoginAdmin from "../LoginAdmin";
 import { borradorNewsletter } from "../../lib/newsletter";
 import { contarSuscriptores } from "../../lib/beehiiv";
 import BorradorNewsletter from "./BorradorNewsletter";
+import "../../interno.css";
 
 // Página interna: no se cachea y no se indexa.
 //

@@ -1,9 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import SiteNav from "./components/SiteNav";
 import Footer from "./components/Footer";
 import NewsletterForm from "./components/NewsletterForm";
-import { getEpisodes, partirTitulo } from "./lib/youtube";
+import { getEpisodes, partirTitulo, formatDate } from "./lib/youtube";
 import { getArticulos, formatFecha } from "./lib/articulos";
 import {
   getEventos,
@@ -13,8 +12,12 @@ import {
   yaPaso,
 } from "./lib/agenda";
 import { STATS, fechaCorta } from "./lib/site";
-import CarruselEpisodios from "./components/CarruselEpisodios";
 import { jsonLdSeguro } from "./lib/jsonld";
+import { radiografia } from "./lib/radiografia";
+import { PORTADAS } from "./lib/portadas";
+import Palabra from "./components/Palabra";
+import { Luz, Piezas, Forma } from "./components/Escena";
+import TiraEpisodios from "./components/TiraEpisodios";
 
 export const revalidate = 3600;
 
@@ -59,20 +62,15 @@ export default async function Home() {
   const todosLosArticulos = getArticulos();
   const ultimosArticulos = todosLosArticulos.slice(0, 3);
 
+  // El último episodio que ya tiene retrato y portada nueva: es el que abre la
+  // página en grande. Cambia solo cuando se suma uno en lib/portadas.js.
+  const conCara = episodes.find((e) => PORTADAS[e.id]?.retrato);
+  const r = radiografia(eventos);
+  const bi = r.bimestre;
+
   const latestHref =
     episodes.length > 0 ? `/episodios/${episodes[0].id}` : "/episodios";
 
-  // Los que van al carrusel de arriba. Dieciséis: el anillo nunca se ve
-  // entero —los que quedan a más de tres lugares del centro se ocultan— así
-  // que sumar episodios no recarga la pantalla, solo da más para girar.
-  // El título va limpio, sin el "T02E25 | " adelante: en un panel angosto ese
-  // código se come los primeros caracteres, que es justo donde está el tema.
-  // Se limpia acá y no adentro del carrusel para no tocar ese componente, que
-  // se está trabajando en paralelo.
-  const paraElCarrusel = episodes.slice(0, 16).map((ep) => ({
-    ...ep,
-    title: partirTitulo(ep.title).tema || ep.title,
-  }));
 
   const faqItems = [
     {
@@ -121,111 +119,96 @@ export default async function Home() {
 
   return (
     <>
-      {/* ---------- HERO ---------- */}
-      <section className="hero" data-accent="blue">
-        <div className="photo par" data-speed="0.16" aria-hidden="true" />
-        <div className="hfade" aria-hidden="true" />
-        <div className="ui">
+      {/* ---------- PORTADA ---------- */}
+      <section className="hero sala">
+        <div className="escena" aria-hidden="true">
+          <Luz foto="set" de="62% 38% 62% 82% 96% 4%" />
+          <Piezas lista={[["bombilla", 0.03, "14%", null, -1.16, "2%", "min(34vw,240px)"], ["franjas", 0.98, "17%", null, 0.84, "4%", "min(34vw,240px)"], ["tres", 0.64, "4%"]]} />
+        </div>
+        <div className="wrap">
           <SiteNav />
-          <div className="hstage hstage--corto" id="hstage">
-            <div
-              className="eyebrow"
-              style={{ color: "#fff", marginBottom: "16px" }}
-            >
-              Podcast · Industria de eventos · LATAM
-            </div>
-            {/* El logo nítido, al lado del nombre. El del fondo está fuera de
-                foco a propósito: es atmósfera, no identidad. */}
-            <div className="hmarca">
-              <Image
-                className="hmarca__logo"
-                src="/isotipo.png"
-                alt=""
-                width={132}
-                height={132}
-                priority
-              />
-              {/* El descriptor va ADENTRO del h1, como tercera línea chica.
-                  El h1 es la etiqueta más fuerte de la página y hasta ahora
-                  decía solo el nombre de la marca: el único dato que el que
-                  entra ya tenía, porque está en el logo, en el menú, en la
-                  pestaña y en la URL. El logo gigante queda igual. */}
-              {/* Los espacios entre las líneas son explícitos: el salto de
-                  línea del JSX no aporta ninguno y los <span> son bloques por
-                  CSS, cosa que un extractor de texto no sabe. Sin esto el
-                  textContent del h1 sale "Mate yEventosEl medio de la…", que
-                  es justamente lo que leen Google y los asistentes. */}
-              <h1>
-                Mate y{" "}
-                <span className="l2">Eventos</span>{" "}
-                <span className="l3">
-                  &mdash; El medio de la industria de eventos en Latinoamérica
-                </span>
-              </h1>
-            </div>
-            <div className="hsub">
-              <span>El backstage de la industria, en voz alta.</span>
-              <span>
-                Un episodio nuevo cada miércoles, la agenda de la región y
-                artículos para aplicar el lunes.
-              </span>
-            </div>
+        </div>
+        <div className="wrap hero__grid">
+          <div className="hero__caras">
+            <picture>
+              <source media="(max-width:820px)" srcSet="/marca/pablo-y-alexis-celu.webp" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/marca/pablo-y-alexis.webp" width={1500} height={922} alt="Pablo Quiroga y Alexis Vidal, conductores de Mate y Eventos" fetchPriority="high" />
+            </picture>
           </div>
+          <span className="sala__luz" aria-hidden="true" />
+          <div className="hero__texto">
+            {/* El h1 dice qué es esto y va entero, como siempre. Lo que se ve
+                en grande es la frase, que es lo que hace que alguien se quede. */}
+            <h1>
+              Mate y Eventos <span>&mdash; El medio de la industria de eventos en Latinoamérica</span>
+            </h1>
+            <p className="gigante">
+              <span className="linea">El backstage</span> <span className="linea">de la industria,</span> en voz <Palabra acto="sube">alta.</Palabra>
+              <Forma de="audio" style={{ right: 0, top: ".1em", height: ".92em" }} />
+            </p>
+            <p className="hero__sub">
+              Un episodio nuevo cada miércoles, la agenda de la región y artículos para aplicar el lunes.
+            </p>
+            <div className="botones">
+              <Link className="btn" href={latestHref}>
+                <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1v20l17-10z" /></svg>
+                Mirá el último episodio
+              </Link>
+              <Link className="btn btn--ghost" href="/agenda">Ver la agenda</Link>
+            </div>
+            <p className="hero__tipo">Podcast · Industria de eventos · LATAM</p>
+          </div>
+        </div>
+      </section>
 
-          {/* Los últimos episodios, arriba de todo: es lo primero que se ve
-              al entrar. Abajo del carrusel queda el link a la sección, que es
-              adonde va el que quiere verlos todos. */}
-          {paraElCarrusel.length > 0 ? (
-            <div className="hcarr">
-              <CarruselEpisodios episodios={paraElCarrusel} />
-              <div className="hcarr__pie">
-                <Link href="/episodios" className="hcarr__todos">
-                  Ver todos los episodios
+      {/* ---------- EL EPISODIO CON CARA ---------- */}
+      {conCara ? (
+        <section className="cara sala">
+          <Luz foto="foco" funde de="24% 46% 42% 58% 60% 20%" />
+          <Piezas lista={[["m", -1.2, "12%", null, -1.2, "4%"], ["bombilla", 1.07, "26%", null, 0.72, "5%"], ["tres", 0.62, "7%"]]} />
+          <div className="wrap cara__grid">
+            <div className="cara__foto">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={PORTADAS[conCara.id].retrato} width={900} height={1030} alt={partirTitulo(conCara.title).invitado} loading="lazy" />
+            </div>
+            <span className="sala__luz" aria-hidden="true" />
+            <div className="cara__texto">
+              <p className="cara__quien">{partirTitulo(conCara.title).invitado}</p>
+              <p className="gigante gigante--cara">
+                {PORTADAS[conCara.id].pregunta[0]}{" "}
+                <Palabra acto="manda">{PORTADAS[conCara.id].pregunta[1]}</Palabra>{" "}
+                <span className="aplastada">{PORTADAS[conCara.id].pregunta[2]}</span>
+                <Forma de="zigzag" style={{ right: "2%", top: ".36em", height: ".4em" }} />
+              </p>
+              <div className="cara__real">
+                <Link href={`/episodios/${conCara.id}`}>{partirTitulo(conCara.title).tema}</Link>
+                <p>{partirTitulo(conCara.title).codigo}, {formatDate(conCara.published)}</p>
+                <Link className="btn" href={`/episodios/${conCara.id}`}>
+                  <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1v20l17-10z" /></svg>
+                  Mirar el episodio
                 </Link>
               </div>
             </div>
-          ) : (
-            <Link href={latestHref} className="hplay" aria-label="Mirá el último episodio">
-              <span className="hplay__disc" aria-hidden="true">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </span>
-              <span className="hplay__label">
-                Mirá el
-                <br />
-                último episodio
-              </span>
-            </Link>
-          )}
-        </div>
-        <div className="scrollhint">Scrolleá</div>
-      </section>
+          </div>
+        </section>
+      ) : null}
 
-      {/* ---------- MARQUEE ---------- */}
+      {episodes.length > 0 ? (
+        <TiraEpisodios titulo="Los últimos episodios" episodios={episodes.slice(0, 16)} />
+      ) : null}
+
       <div className="marq">
-        <div className="track" id="mtrack">
-          <span>Producción</span>
-          <span>·</span>
-          <span>Estrategia</span>
-          <span>·</span>
-          <span>
-            <b>Tecnología</b>
-          </span>
-          <span>·</span>
-          <span>Backstage</span>
-          <span>·</span>
-          <span>Creatividad</span>
-          <span>·</span>
-          <span>
-            <b>Comunidad</b>
-          </span>
-          <span>·</span>
+        <div className="wrap">
+          <span>Producción</span> <span>Estrategia</span> <span>Tecnología</span> <span>Backstage</span>{" "}
+          <span>Creatividad</span> <span>Comunidad</span>
         </div>
       </div>
 
       {/* ---------- MANIFIESTO ---------- */}
-      <section className="manif" data-accent="blue">
+      <section className="manif">
+        <Luz foto="flores" funde de="88% 50% 46% 50% 8% 40%" />
+        <Piezas lista={[["franjas", -1.36, "20%"], ["bombilla", 1.04, "34%", null, 0.62, "74%", "min(29vw,150px)"], ["tres", 0.3, "4%"]]} />
         {/* Dos columnas de 1100px para arriba: el título a la izquierda y el
             texto a la derecha. En una pantalla ancha, apilado, la mitad
             derecha quedaba vacía y la sección medía casi mil píxeles de alto.
@@ -233,11 +216,11 @@ export default async function Home() {
             exactamente como estaba. */}
         <div className="wrap manif__cols">
           <div className="manif__izq">
-            <div className="eyebrow reveal">
-              <span className="n">01</span>Lo que defendemos
+            <div className="eyebrow reveal">Lo que defendemos
             </div>
-            <h2 className="clip">
-              Un medio hecho <em>desde adentro</em> de la industria.
+            <h2 className="gigante">
+              Un medio hecho desde <Palabra acto="entra">adentro</Palabra> de la industria.
+              <Forma de="escalera" style={{ right: "1%", bottom: ".2em", height: ".74em" }} />
             </h2>
           </div>
           <div className="manif__der">
@@ -276,15 +259,16 @@ export default async function Home() {
 
       {/* ---------- PRÓXIMOS EVENTOS ---------- */}
       {proximos.length > 0 && (
-        <section className="section-p" data-accent="blue">
-          <div className="wrap">
-            <div className="eyebrow reveal">
-              <span className="n">—</span>La agenda
+        <section className="section-p">
+          <Luz foto="expo" funde de="6% 40% 48% 46% 60% 90%" />
+          <div className="wrap dos">
+            <div>
+            <div className="eyebrow reveal">La agenda
             </div>
-            <h2 className="clip" style={{ margin: "14px 0 18px" }}>
+            <h2>
               La agenda de la industria, actualizada todos los días.
             </h2>
-            <p className="body reveal" style={{ marginBottom: "26px" }}>
+            <p className="body reveal">
               <em>Congresos, expos, festivales</em> y grandes producciones de
               Argentina y Latinoamérica, con su sede, su organizador y el link
               al sitio oficial cuando están anunciados. Hoy hay{" "}
@@ -294,6 +278,10 @@ export default async function Home() {
               los organizadores les escribimos uno por uno para que confirmen
               los datos de su ficha.
             </p>
+            <Link className="btn" href="/agenda">
+              Ver la agenda completa
+            </Link>
+            </div>
             <div className="ag-tabla">
               {proximos.map((ev) => (
                 <Link
@@ -303,6 +291,7 @@ export default async function Home() {
                 >
                   <span className="ag-fila__fecha">
                     {Number(ev.fechaInicio.slice(8, 10))}
+                    <small data-mes={formatRango({ fechaInicio: ev.fechaInicio }).split(" ")[2]} />
                   </span>
                   <span className="ag-fila__cuerpo">
                     <span className="ag-fila__nombre">
@@ -326,26 +315,50 @@ export default async function Home() {
                 </Link>
               ))}
             </div>
-            <div style={{ marginTop: "26px" }}>
-              <Link className="btn" href="/agenda">
-                Ver la agenda completa
-              </Link>
-            </div>
           </div>
+
+          {/* Un dato propio, de los que no tiene nadie más: la pregunta arriba
+              y lo que la contesta en blanco pleno. Sale de la misma cuenta que
+              /agenda/radiografia, así que no puede decir otra cosa. */}
+          {bi && bi.n > 0 ? (
+            <div className="wrap dato">
+              <p className="gigante">
+                ¿Cuándo se <Palabra acto="aprieta">aprieta</Palabra> el calendario?
+              </p>
+              <div>
+                <div className="radio-barras crece" aria-hidden="true">
+                  {r.porMes.map((m) => (
+                    <div className={m === bi.desde || m === bi.hasta ? "radio-barra pico" : "radio-barra"} key={m.mes} style={{ "--h": +(m.n / r.pico).toFixed(3) }}>
+                      <span className="radio-barra__mes">{m.nombre.slice(0, 3)}<span>{m.nombre.slice(3)}</span></span>
+                      <i className="radio-barra__valor" />
+                      <span className="radio-barra__n">{m.n}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="dato__resp">
+                  {mayus(bi.desde.nombre.split(" ")[0])} y {bi.hasta.nombre.split(" ")[0]} juntan {bi.n} eventos. Si el tuyo cae ahí, reservá salón y técnica antes.
+                </p>
+                <p className="sem-nota">
+                  Sobre los {r.enLosDoceMeses} eventos que arrancan en los próximos doce meses. Fuente:{" "}
+                  <Link href="/agenda/radiografia">agenda de Mate y Eventos</Link>, al {fechaCorta(r.hoy)}.
+                </p>
+              </div>
+            </div>
+          ) : null}
         </section>
       )}
 
       {/* ---------- ÚLTIMOS ARTÍCULOS ---------- */}
       {ultimosArticulos.length > 0 && (
-        <section className="section-p" data-accent="magenta">
+        <section className="section-p">
+          <Luz foto="tubos" funde de="92% 30% 50% 46% 40% 70%" />
           <div className="wrap">
-            <div className="eyebrow reveal">
-              <span className="n">—</span>Últimos artículos
+            <div className="eyebrow reveal">Últimos artículos
             </div>
-            <h2 className="clip" style={{ margin: "14px 0 18px" }}>
+            <h2>
               Artículos que amplían cada episodio.
             </h2>
-            <p className="body reveal" style={{ marginBottom: "26px" }}>
+            <p className="body reveal">
               Cada conversación del podcast se convierte en un análisis con
               preguntas frecuentes al final. Ya hay{" "}
               <strong>{todosLosArticulos.length} publicados</strong> sobre{" "}
@@ -369,7 +382,7 @@ export default async function Home() {
                 </Link>
               ))}
             </div>
-            <div style={{ marginTop: "26px" }}>
+            <div>
               <Link className="btn" href="/articulos">
                 Ver todos los artículos
               </Link>
@@ -398,10 +411,9 @@ export default async function Home() {
       {/* ---------- MÉTRICAS ---------- */}
       <section className="nums" data-accent="magenta">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">02</span>Alcance
+          <div className="eyebrow reveal">Alcance
           </div>
-          <h2 className="clip">Una audiencia que decide.</h2>
+          <h2>Una audiencia que decide.</h2>
           {/* Las tres cifras cambian de criterio. Antes acá iban las vistas de
               YouTube: el número de un canal chico, puesto justo en el bloque
               donde el proyecto se presenta como medio. La agenda y los
@@ -443,7 +455,7 @@ export default async function Home() {
               <div className="rule" />
             </div>
           </div>
-          <p className="sem-nota" style={{ marginTop: "18px" }}>
+          <p className="sem-nota">
             Eventos y artículos, al día de hoy. Países en la audiencia, dato al{" "}
             {fechaCorta(STATS.actualizado)}.
           </p>
@@ -451,13 +463,16 @@ export default async function Home() {
       </section>
 
       {/* ---------- CTA SPONSORS ---------- */}
-      <section className="cta" data-accent="magenta">
-        <div className="glowplate" aria-hidden="true" />
+      <section className="cta">
+        <Luz foto="set" funde de="40% 50% 72% 50% 92% 30%" />
+        <Piezas lista={[["m", 1.05, "16%", null, 0.66, "72%", "min(30vw,150px)"], ["franjas", 0.36, "6%", "min(15vw,230px)"], ["tres", 0.68, "22%"]]} />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">03</span>Para marcas
+          <div className="eyebrow reveal">Para marcas
           </div>
-          <h2 className="clip">Llegá a los que deciden en eventos.</h2>
+          <h2 className="gigante">
+            Llegá a los que <Palabra acto="manda">deciden</Palabra> en eventos.
+            <Forma de="audio" style={{ right: "4%", bottom: ".06em", height: ".84em" }} />
+          </h2>
           <p
             className="body reveal"
             style={{ transitionDelay: ".1s", marginTop: "18px" }}
@@ -479,13 +494,12 @@ export default async function Home() {
           nunca lo pedía. */}
       <section className="section-p" data-accent="blue">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Newsletter
+          <div className="eyebrow reveal">Newsletter
           </div>
-          <h2 className="clip" style={{ margin: "14px 0 18px" }}>
+          <h2>
             Lo de la semana, en tu mail.
           </h2>
-          <p className="body reveal" style={{ marginBottom: "26px" }}>
+          <p className="body reveal">
             El episodio nuevo, los artículos y los eventos que se vienen.{" "}
             <strong>Sin spam</strong> y con un click para darte de baja.
           </p>
@@ -495,11 +509,10 @@ export default async function Home() {
 
       <section className="faq" data-accent="blue">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Preguntas frecuentes
+          <div className="eyebrow reveal">Preguntas frecuentes
           </div>
-          <h2 className="clip">Preguntas frecuentes sobre Mate y Eventos.</h2>
-          <div className="faq-list" style={{ marginTop: "34px" }}>
+          <h2>Preguntas frecuentes sobre Mate y Eventos.</h2>
+          <div className="faq-list">
             {faqItems.map((item, i) => (
               <div className="faq-item reveal" key={i}>
                 <h3 className="faq-q">{item.q}</h3>
@@ -518,4 +531,8 @@ export default async function Home() {
       <Footer />
     </>
   );
+}
+
+function mayus(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 }

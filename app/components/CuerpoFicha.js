@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { partirTitulo, formatDate } from "../lib/youtube";
+import Escena from "./Escena";
 
 // El cuerpo visible de una ficha de invitado.
 //
@@ -15,13 +16,13 @@ import { partirTitulo, formatDate } from "../lib/youtube";
 export default function CuerpoFicha({ invitado: i, episodios = [], nombradoEn = [] }) {
   return (
     <>
-      <section className="page-top" data-accent="blue">
+      <section className={i.foto ? "page-top page-top--persona" : "page-top"} data-accent="blue">
+        <Escena de="persona" />
         <div className="wrap">
           <div className="eyebrow reveal">
-            <span className="n">—</span>
             <Link href="/invitados">Invitados</Link> / {i.nombre}
           </div>
-          <h1>{i.nombre}</h1>
+          <h1 className="t-nombre">{i.nombre.split(" ")[0]} <span>{i.nombre.split(" ").slice(1).join(" ")}</span></h1>
           {i.rol ? <p className="inv-rol reveal">{i.rol}</p> : null}
           {i.bio ? (
             <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
@@ -30,14 +31,7 @@ export default function CuerpoFicha({ invitado: i, episodios = [], nombradoEn = 
           ) : null}
 
           {i.webUrl || i.redes.length ? (
-            <div
-              style={{
-                marginTop: "26px",
-                display: "flex",
-                gap: "12px",
-                flexWrap: "wrap",
-              }}
-            >
+            <div className="botones">
               {/* Solo si la dirección se puede linkear: la escribe el propio
                   invitado, y un "javascript:" acá ejecuta código en nuestro
                   dominio. Si no sirve, no se dibuja el botón en vez de dibujar
@@ -74,7 +68,8 @@ export default function CuerpoFicha({ invitado: i, episodios = [], nombradoEn = 
               Si no hay, el texto ocupa todo el ancho y no queda un hueco. */}
           <div className={i.foto ? "persona" : ""}>
             {i.foto ? (
-              <div className="persona__foto">
+              <div className="persona__foto sala">
+                <span className="sala__luz" aria-hidden="true" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`/invitados/${i.slug}.jpg`}

@@ -2,6 +2,8 @@ import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import NewsletterForm from "../components/NewsletterForm";
 import { LINKS } from "../lib/site";
+import Escena from "../components/Escena";
+import Palabra from "../components/Palabra";
 
 export const metadata = {
   alternates: { canonical: "/newsletter" },
@@ -18,12 +20,12 @@ export default function Newsletter() {
       </div>
 
       <section className="page-top" data-accent="blue">
+        <Escena de="correo" />
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">—</span>Newsletter
+          <div className="eyebrow reveal">Newsletter
           </div>
           <h1>
-            El newsletter de la industria <br />de eventos, directo a tu mail
+            El newsletter de la industria de eventos, <Palabra acto="corre">directo</Palabra> a tu mail
           </h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
             Ideas, aprendizajes y detrás de escena de la industria de eventos.
@@ -32,12 +34,11 @@ export default function Newsletter() {
         </div>
       </section>
 
-      <section className="section-p" data-accent="blue">
+      <section className="section-p correo" data-accent="blue">
         <div className="wrap">
-          <div className="eyebrow reveal">
-            <span className="n">01</span>Suscribite
+          <div className="eyebrow reveal">Suscribite
           </div>
-          <h2 className="clip" style={{ margin: "14px 0 8px" }}>
+          <h2>
             Sumate.
           </h2>
           <p className="body reveal">
@@ -54,7 +55,7 @@ export default function Newsletter() {
             </p>
             <a
               className="btn btn--ghost"
-              style={{ marginTop: "8px" }}
+              style={{ marginTop: "20px" }}
               href={LINKS.linkedinNewsletter}
               target="_blank"
               rel="noopener noreferrer"
