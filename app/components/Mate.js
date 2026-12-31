@@ -20,9 +20,9 @@ float w=.085+.30*pow(y,1.25),s=x/w,u=x*4.2/(1.+1.3*y),v=y*1.25-t*.26;
 float a=m(vec2(u*.9+1.3,v)),b=m(vec2(u*.8-4.2,v*.9+8.1-t*.05));
 float c=m(vec2(u+1.5*(a-.5),v*1.1+.9*(b-.5)+t*.04));
 float f=1.-abs(2.*m(vec2(u*1.25+1.9*(b-.5)+5.,v*.8+1.1*(a-.5)-t*.05))-1.);
-float d=smoothstep(.30,.80,c)*.64+pow(smoothstep(.62,1.,f),1.5)*.5*smoothstep(.3,.62,c);
+float d=(smoothstep(.28,.78,c)*.66+.10*(1.-y))+pow(smoothstep(.62,1.,f),1.5)*.5*smoothstep(.3,.62,c);
 float e=exp(-s*s*1.15)*smoothstep(0.,.07,y)*(1.-smoothstep(.35,1.,y/(.6+.5*p)));
-e*=smoothstep(.5,.40,abs(q.x-.5))*(1.-smoothstep(.86,1.,y));
+e*=smoothstep(.5,.40,abs(q.x-.5))*(1.-smoothstep(.55,.98,y));
 d=clamp(d*e*(.72+.42*p),0.,1.)*.86;
 gl_FragColor=vec4(vec3(.95,.93,1.)*d,d);}`;
 
