@@ -45,12 +45,16 @@ export default function FotoViva({ alt }) {
     if (capa === null) return;
     const el = caja.current, capas = [...el.querySelectorAll(".vivo")];
     let mx = 0, my = 0, tx = 0, ty = 0, id = 0, seVe = false, t0 = 0;
+    // Con el mouse encima la luz va con el mouse; sin mouse, les pasa sola.
+    let lx = 50, ly = 32, encima = false, con = 0;
+    const sala = el.closest(".sala") || el;
     const cuadro = (t) => {
       if (!t0) t0 = t;
       const s = (t - t0) / 1000;
       const k = Math.min(s / 2.5, 1), va = k * k * (3 - 2 * k); // arranca de a poco
       mx += (tx - mx) * 0.05;
       my += (ty - my) * 0.05;
+      con += ((encima ? 1 : 0) - con) * 0.12;
       GENTE.forEach((g, i) => {
         const o = (j, d = 0) => Math.sin((s / g.t[j]) * TAU + g.f + d);
         const giro = va * (0.5 * o(1) + 0.22 * o(2, 1.3));
@@ -59,8 +63,8 @@ export default function FotoViva({ alt }) {
         const aire = 1 + va * 0.0065 * (o(0) * 0.5 + 0.5);
         const e = capas[i].style;
         e.transform = `translate(${x.toFixed(3)}%,${y.toFixed(3)}%) rotate(${giro.toFixed(3)}deg) scale(${aire.toFixed(5)})`;
-        e.setProperty("--lx", `${(g.cx + 16 * o(1, 0.9)).toFixed(2)}%`);
-        e.setProperty("--ly", `${(g.cy + 9 * o(2, 2)).toFixed(2)}%`);
+        e.setProperty("--lx", `${((g.cx + 16 * o(1, 0.9)) * (1 - con) + lx * con).toFixed(2)}%`);
+        e.setProperty("--ly", `${((g.cy + 9 * o(2, 2)) * (1 - con) + ly * con).toFixed(2)}%`);
       });
       id = seVe ? requestAnimationFrame(cuadro) : 0;
     };
@@ -73,6 +77,11 @@ export default function FotoViva({ alt }) {
     const mueve = (e) => {
       tx = e.clientX / innerWidth - 0.5;
       ty = e.clientY / innerHeight - 0.5;
+      encima = sala.contains(e.target);
+      if (!encima) return;
+      const r = el.getBoundingClientRect();
+      lx = ((e.clientX - r.left) / r.width) * 100;
+      ly = ((e.clientY - r.top) / r.height) * 100;
     };
     const mouse = matchMedia("(hover:hover)").matches;
     if (mouse) addEventListener("pointermove", mueve, { passive: true });

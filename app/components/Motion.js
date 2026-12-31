@@ -90,6 +90,9 @@ export default function Motion() {
     const sueltas = [];
     if (!quieto && matchMedia("(hover:hover)").matches) {
       for (const s of salas) {
+        // La posición se mide sobre la capa de luz y no sobre la sección: en el
+        // inicio la capa es más ancha que la pantalla, y si no la luz se corre.
+        const capa = s.querySelector(".sala__luz") || s;
         let x = 0, y = 0, tx = 0, ty = 0, id = 0;
         const sigue = () => {
           x += (tx - x) * 0.12;
@@ -99,7 +102,7 @@ export default function Motion() {
           id = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(sigue) : 0;
         };
         const mueve = (e) => {
-          const r = s.getBoundingClientRect();
+          const r = capa.getBoundingClientRect();
           tx = e.clientX - r.left;
           ty = e.clientY - r.top;
           if (!s.classList.contains("sala--viva")) {

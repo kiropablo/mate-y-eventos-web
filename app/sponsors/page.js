@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import { SITE, STATS, fechaCorta } from "../lib/site";
 import { PRECIO_MES, LUGARES } from "../agenda/destacado/page";
 import Escena, { Luz, Piezas } from "../components/Escena";
+import Marcador from "../components/Marcador";
 import Palabra from "../components/Palabra";
 
 const DESCRIPCION =
@@ -98,68 +99,17 @@ export default async function Sponsors() {
       </section>
 
       {/* Métricas */}
-      <section className="nums nums--chicos" data-accent="magenta">
-        <div className="wrap">
-          <div className="eyebrow reveal">Alcance
-          </div>
-          <h2>Una audiencia que decide.</h2>
-          <p
-            className="body reveal"
-            style={{ transitionDelay: ".1s", marginTop: "16px" }}
-          >
-            Detrás de Mate y Eventos hay productores con más de 18 años en la
-            industria. Por eso llegamos a quien importa: profesionales del rubro
-            que deciden. No ofrecemos alcance masivo — ofrecemos la audiencia
-            exacta, en pleno crecimiento.
-          </p>
-          <div className="grid">
-            <div className="stat reveal">
-              <div className="n">
-                <span className="cnt" data-to={vistas}>
-                  {vistas.toLocaleString("es-AR")}
-                </span>
-              </div>
-              <div className="l">Vistas en YouTube</div>
-              <div className="rule" />
-            </div>
-            <div className="stat reveal" style={{ transitionDelay: ".1s" }}>
-              <div className="n">
-                +<span className="cnt" data-to={STATS.crecimientoMensual}>
-                  {STATS.crecimientoMensual}
-                </span>
-                <span className="suf">%</span>
-              </div>
-              <div className="l">Crecimiento mensual</div>
-              <div className="rule" />
-            </div>
-            <div className="stat reveal" style={{ transitionDelay: ".2s" }}>
-              <div className="n">
-                <span className="cnt" data-to={STATS.paises}>
-                  {STATS.paises}
-                </span>
-              </div>
-              <div className="l">Países nos leen o nos escuchan</div>
-              {/* El segundo número va acá abajo y no como cuarta tarjeta: .grid
-                  es de tres columnas y una cuarta dejaba un huérfano en la fila
-                  de abajo. Además la relación es de subconjunto —los 14 están
-                  dentro de los 29— y así se lee sola. */}
-              <div
-                style={{
-                  marginTop: "8px",
-                  fontSize: "0.82rem",
-                  color: "var(--mute)",
-                  lineHeight: 1.5,
-                }}
-              >
-                <b style={{ color: "var(--blanco)" }}>
-                  {STATS.paisesConOyentes}
-                </b>{" "}
-                con oyentes del podcast
-              </div>
-              <div className="rule" />
-            </div>
-          </div>
-
+      <Marcador
+        em={3.5}
+        piezas={<Piezas lista={[["m", 0.98, "7%", "min(28vw,430px)", 0.72, "3%"], ["bombilla", -1.4, "50%"], ["tres", 0.62, "8%"]]} />}
+        numeros={[
+          { n: vistas, que: "Vistas en YouTube" },
+          { antes: "+", n: STATS.crecimientoMensual, despues: "%", que: "Crecimiento mensual" },
+          // El segundo número va adentro del tercero: los que escuchan son parte
+          // de los países que nos leen o nos escuchan, y así se lee solo.
+          { n: STATS.paises, que: "Países nos leen o nos escuchan", extra: `${STATS.paisesConOyentes} con oyentes del podcast` },
+        ]}
+        nota={
           <div className="hold reveal" style={{ marginTop: "48px" }}>
             <span className="tag">
               {`Datos al ${fechaCorta(STATS.actualizado)}`}
@@ -203,8 +153,17 @@ export default async function Sponsors() {
               Ver los números abiertos ↗
             </a>
           </div>
-        </div>
-      </section>
+        }
+      >
+        <div className="eyebrow">Alcance</div>
+        <h2>Una audiencia que decide.</h2>
+        <p className="body">
+          Detrás de Mate y Eventos hay productores con más de 18 años en la
+          industria. Por eso llegamos a quien importa: profesionales del rubro
+          que deciden. No ofrecemos alcance masivo — ofrecemos la audiencia
+          exacta, en pleno crecimiento.
+        </p>
+      </Marcador>
 
       {/* Audiencia */}
       <section className="section-p" data-accent="magenta">

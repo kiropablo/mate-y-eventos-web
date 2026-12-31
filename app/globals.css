@@ -278,12 +278,40 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .home-otros a:hover{text-decoration:underline}
 .home-otros span{display:block;margin-top:4px;font-weight:400;font-size:16px;letter-spacing:0;color:var(--suave)}
 @media(max-width:820px){.home-arts,.art-grid,.home-otros{grid-template-columns:minmax(0,1fr);gap:36px}}
-.nums .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:30px;margin:clamp(30px,4vw,56px) 0 30px}
-.stat>.n{font-weight:760;font-stretch:112%;font-size:clamp(76px,11.2vw,168px);line-height:.86;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.stat>.l{margin-top:18px;font-size:18px;color:var(--suave)}
-.stat .rule{display:none}
-.nums--chicos .stat>.n{font-size:clamp(60px,8.1vw,118px)}
-@media(max-width:820px){.nums .grid{grid-template-columns:minmax(0,1fr);gap:34px}.stat>.n,.nums--chicos .stat>.n{font-size:25vw}.stat>.l{margin-top:12px}}
+/* Los números de la audiencia: una pantalla entera, y el primero la ocupa */
+.marc{--g:min(calc(90vw/var(--em)),50svh);position:relative;isolation:isolate;overflow:clip;display:grid;align-items:center;min-height:100svh;padding:clamp(48px,7svh,96px) max(5vw,20px)}
+.marc__luz{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 62% 70% at 34% 56%,#7a2be0,rgb(90 31 196/.62) 40%,transparent 78%);transition:opacity .16s}
+.marc__flash{position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(ellipse 70% 62% at 36% 54%,#fff,#cc94ff 34%,rgb(140 70 255/.4) 62%,transparent 84%)}
+.marc .body{max-width:44em;margin-top:16px}
+.marc__nums{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(24px,4svh,52px) clamp(40px,6vw,130px);margin:clamp(18px,3.4svh,46px) 0 clamp(20px,3.4svh,40px)}
+.marc__item{display:flex;flex-direction:column}
+.marc__item:first-child{flex:1 0 100%}
+.marc__n{margin:0;font-weight:760;font-stretch:112%;font-size:min(13vw,17svh);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.marc__item:first-child .marc__n{font-size:var(--g);margin-left:-.03em}
+.marc__l{margin-top:clamp(14px,2.2svh,24px);font-size:clamp(17px,1.25vw,24px);color:var(--suave)}
+.marc__l small{display:block;margin-top:4px;font-size:.84em}
+/* El apagón, la subida y el golpe */
+.marc--apagado .marc__luz{opacity:.12}
+.marc--sube .marc__luz{opacity:.34;transition:opacity 1.7s cubic-bezier(.7,0,1,1)}
+.marc--apagado .marc__n,.marc--golpe .marc__n:not(.llego){color:rgb(204 148 255/.42)}
+.marc--apagado .marc__l,.marc--golpe .marc__n:not(.llego)+.marc__l{opacity:.35}
+.marc--apagado .piezas{opacity:.14}
+.marc__l,.marc .piezas{transition:opacity .2s}
+.marc--golpe .marc__flash{animation:marc-flash .95s cubic-bezier(.15,.6,.3,1)}
+.marc--golpe .marc__caja{animation:marc-golpe .62s cubic-bezier(.2,.8,.3,1)}
+.marc--golpe .marc__item:not(:first-child) .marc__n.llego{animation:marc-cae .42s cubic-bezier(.2,.8,.3,1)}
+.marc--golpe .pz{animation:marc-salta .9s cubic-bezier(.16,1.5,.4,1)!important}
+@keyframes marc-flash{0%{opacity:0}7%{opacity:.95}100%{opacity:0}}
+@keyframes marc-golpe{0%{transform:none}10%{transform:translate(-5px,18px)}28%{transform:translate(4px,-8px)}48%{transform:translate(-2px,4px)}70%{transform:translate(1px,-2px)}100%{transform:none}}
+@keyframes marc-cae{0%{transform:translateY(-.1em)}30%{transform:translateY(.05em)}100%{transform:none}}
+@keyframes marc-salta{0%{transform:translate(-40vw,18vh) rotate(-24deg)}100%{transform:none}}
+/* En pantallas anchas los otros dos van al costado del grande */
+@media(min-width:1100px) and (min-aspect-ratio:16/10){
+  .marc{--g:min(calc(64vw/var(--em)),54svh)}
+  .marc__nums{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:clamp(40px,5vw,140px)}
+  .marc__item:first-child{grid-row:1/span 2}
+}
+@media(max-width:820px){.marc__nums{gap:34px 13vw}.marc__n{font-size:21vw}}
 .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,56px)}
 .faq-q{font-size:21px;line-height:1.25;margin-bottom:10px}
 @media(max-width:820px){.faq-list{grid-template-columns:minmax(0,1fr);gap:32px}}
@@ -306,13 +334,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .tapa{position:relative;isolation:isolate;display:block;aspect-ratio:16/9;overflow:hidden;background:#180a34;container-type:inline-size}
 .tapa .cubre{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--sale)}
 .epi:hover .cubre{transform:scale(1.035)}
-.tapa--nombre{background:radial-gradient(ellipse 90% 110% at var(--x) var(--y),rgb(111 42 213/.95),rgb(111 42 213/.6) 32%,rgb(111 42 213/.14) 70%,transparent),var(--noche)}
-.tapa__pz{position:absolute;z-index:-1;height:62%;left:46%;top:-20%;stroke:var(--lila);transition:transform .7s var(--sale)}
-.epi:hover .tapa__pz{transform:translateY(12%)}
-.tapa .forma{height:14%;right:7%;bottom:12%}
-.tapa .logo{position:absolute;right:5%;top:8%;height:27%;width:auto}
-.tapa__nom{position:absolute;left:6%;bottom:9%;width:70%;font-weight:620;font-size:8.6cqw;line-height:1.02;letter-spacing:-.025em}
-.tapa__nom[data-largo]{font-size:6.4cqw}
+.tapa--vieja .cubre{filter:grayscale(1) contrast(1.08);transition:transform .7s var(--sale),filter .5s}
+.tapa--vieja::after{content:"";position:absolute;inset:0;background:linear-gradient(#6f2ad5,#3a1690);mix-blend-mode:soft-light;opacity:.85;transition:opacity .4s;pointer-events:none}
+.epi:hover .tapa--vieja .cubre{filter:grayscale(0)}
+.epi:hover .tapa--vieja::after{opacity:0}
 
 /* ---------- Agenda: filas ---------- */
 .ag-tabla{display:grid}

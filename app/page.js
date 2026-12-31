@@ -18,6 +18,7 @@ import { PORTADAS } from "./lib/portadas";
 import Palabra from "./components/Palabra";
 import { Luz, Piezas, Forma } from "./components/Escena";
 import TiraEpisodios from "./components/TiraEpisodios";
+import Marcador from "./components/Marcador";
 import FotoViva from "./components/FotoViva";
 import EpisodiosEmpuja, { conColor } from "./components/EpisodiosEmpuja";
 
@@ -410,58 +411,36 @@ export default async function Home() {
       )}
 
       {/* ---------- MÉTRICAS ---------- */}
-      <section className="nums" data-accent="magenta">
-        <div className="wrap">
-          <div className="eyebrow reveal">Alcance
-          </div>
-          <h2>Una audiencia que decide.</h2>
-          {/* Las tres cifras cambian de criterio. Antes acá iban las vistas de
-              YouTube: el número de un canal chico, puesto justo en el bloque
-              donde el proyecto se presenta como medio. La agenda y los
-              artículos son propios, no los tiene nadie más en la región y
-              crecen todas las semanas. Las métricas de audiencia siguen
-              teniendo todo el sentido en /sponsors, que es donde las mira
-              quien las tiene que mirar.
+      {/* Las tres cifras cambian de criterio. Antes acá iban las vistas de
+          YouTube: el número de un canal chico, puesto justo en el bloque
+          donde el proyecto se presenta como medio. La agenda y los
+          artículos son propios, no los tiene nadie más en la región y
+          crecen todas las semanas. Las métricas de audiencia siguen
+          teniendo todo el sentido en /sponsors, que es donde las mira
+          quien las tiene que mirar.
 
-              Los dos primeros se cuentan del contenido, así que no envejecen
-              solos; el tercero es de STATS y por eso lleva la fecha de corte
-              abajo. Un número sin fecha es un pasivo: una IA que lo cite lo va
-              a citar viejo y no tiene cómo saber que envejeció. */}
-          <div className="grid">
-            <div className="stat reveal" style={{ transitionDelay: ".1s" }}>
-              <div className="n">
-                +<span className="cnt" data-to={eventosEnAgenda}>
-                  {eventosEnAgenda}
-                </span>
-              </div>
-              <div className="l">Eventos en la agenda</div>
-              <div className="rule" />
-            </div>
-            <div className="stat reveal" style={{ transitionDelay: ".2s" }}>
-              <div className="n">
-                <span className="cnt" data-to={todosLosArticulos.length}>
-                  {todosLosArticulos.length}
-                </span>
-              </div>
-              <div className="l">Artículos publicados</div>
-              <div className="rule" />
-            </div>
-            <div className="stat reveal" style={{ transitionDelay: ".3s" }}>
-              <div className="n">
-                <span className="cnt" data-to={STATS.paises}>
-                  {STATS.paises}
-                </span>
-              </div>
-              <div className="l">Países en la audiencia</div>
-              <div className="rule" />
-            </div>
-          </div>
+          Los dos primeros se cuentan del contenido, así que no envejecen
+          solos; el tercero es de STATS y por eso lleva la fecha de corte
+          abajo. Un número sin fecha es un pasivo: una IA que lo cite lo va
+          a citar viejo y no tiene cómo saber que envejeció. */}
+      <Marcador
+        em={2.36}
+        piezas={<Piezas lista={[["franjas", 0.98, "9%", "min(30vw,460px)", 0.72, "4%"], ["bombilla", -1.4, "48%"], ["tres", 0.62, "8%"]]} />}
+        numeros={[
+          { antes: "+", n: eventosEnAgenda, que: "Eventos en la agenda" },
+          { n: todosLosArticulos.length, que: "Artículos publicados" },
+          { n: STATS.paises, que: "Países en la audiencia" },
+        ]}
+        nota={
           <p className="sem-nota">
             Eventos y artículos, al día de hoy. Países en la audiencia, dato al{" "}
             {fechaCorta(STATS.actualizado)}.
           </p>
-        </div>
-      </section>
+        }
+      >
+        <div className="eyebrow">Alcance</div>
+        <h2>Una audiencia que decide.</h2>
+      </Marcador>
 
       {/* ---------- CTA SPONSORS ---------- */}
       <section className="cta">
