@@ -52,6 +52,20 @@ export default function Palabra({ children, acto = "entra", tope = "3.2em", ente
     className: `palabra palabra--${acto}${separa ? "" : " palabra--entera"}`,
     style: { "--em": +(em * 1.012).toFixed(3), "--tope": tope, "--sube": /[áéíóúñü]/i.test(texto) ? 0.17 : 0 },
   };
+  // "diseña" se va llenando letra por letra, como un plano que se pinta. Los
+  // cortes salen de lo que mide cada letra: es un fondo, el texto sigue entero.
+  if (acto === "disena") {
+    const letras = [...texto.toUpperCase()];
+    const total = anchoEm(letras.join(""));
+    let x = 0;
+    props.style["--pasos"] = letras
+      .map((l, i) => {
+        const a = x, tono = i === letras.length - 1 ? 1 : +(0.13 * i).toFixed(2);
+        x += anchoEm(l);
+        return `rgb(250 70 145/${tono}) ${((a / total) * 100).toFixed(2)}% ${((x / total) * 100).toFixed(2)}%`;
+      })
+      .join(",");
+  }
   if (separa) return <PalabraViva {...props} filas={filas} />;
   return (
     <span {...props}>

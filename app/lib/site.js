@@ -88,7 +88,12 @@ export const AUTORES = [
   {
     id: "pablo-quiroga",
     nombre: "Pablo Quiroga",
-    rol: "Co-conductor · Visión editorial",
+    rol: "Conductor y director editorial",
+    // La frase de su página del dossier: lo que va antes, la palabra que actúa y
+    // cómo actúa. "resumen" es el texto que Pablo aprobó para presentarse.
+    frase: ["Pablo produce y", "diseña", "disena"],
+    resumen:
+      "Productor técnico, creativo y diseñador, con casi dos décadas al frente de recitales en estadios, festivales y eventos corporativos. Lleva cada proyecto de la idea y el diseño a la puesta en marcha. Es socio y director de AV Eventos.",
     cargo: "Productor de eventos y co-conductor",
     // El que va al "jobTitle" del schema, que es lo que una máquina lee como
     // "a qué se dedica esta persona". Va aparte de "cargo" porque ese se usa
@@ -103,7 +108,7 @@ export const AUTORES = [
     // La corta: es la que Google muestra abajo del título y la que va al
     // schema, así que se mantiene cerca de los 160 caracteres. La larga, la que
     // se lee en la página, está en "presentacion".
-    bio: "Productor con más de 18 años en eventos. Del sonido en vivo y los estadios a dirigir AV Eventos, Growth Engine y Mate y Eventos, donde lleva la visión editorial.",
+    bio: "Productor técnico, creativo y diseñador, con más de 18 años en eventos. Es socio y director de AV Eventos, y en Mate y Eventos lleva la visión editorial.",
     // La biografía larga, la que se lee en la página. Va aparte de "bio", que
     // es la corta y sigue siendo la que usan la descripción de Google y el
     // schema: una descripción de mil caracteres la corta el buscador a la
@@ -111,7 +116,7 @@ export const AUTORES = [
     // pone la página— porque el mismo texto lo puede leer una máquina, y ahí
     // el HTML sobra.
     presentacion:
-      "Pablo Quiroga viene del espectáculo en vivo y lleva más de 18 años en la industria. Se formó en sus inicios en Teddy Goldman, pionero del sonido en vivo en Buenos Aires, y trabajó como productor técnico y stage manager en estadios y salas como el Luna Park, además de haber sido manager de artistas. Es técnico electrónico y en sonido: diseñó y construyó la línea de iluminación escenográfica de AV Eventos, y esa formación técnica se traduce en soluciones constructivas propias para escenografías y puestas en escena. En AV, que dirige junto a Alexis Vidal, coordina las producciones técnicas, lidera los equipos y hace el maquetado y la documentación de los proyectos —el paso donde una idea se vuelve construible. Le interesa lo que viene: tecnología, inteligencia artificial, hacia dónde se mueve el oficio. En Mate y Eventos lleva la visión editorial y estratégica, con una convicción: casi todo lo que define si un evento funciona ocurre donde nadie lo ve, y esa parte nunca se cuenta.",
+      "Pablo Quiroga lleva más de 18 años en la industria de los eventos. Fue productor técnico y stage manager en estadios y en salas como el Luna Park, y manager de artistas. Ese recorrido se traduce en soluciones constructivas propias para escenografías y puestas en escena. En AV Eventos, que dirige junto a Alexis Vidal, coordina las producciones técnicas, lidera los equipos y hace el maquetado y la documentación de los proyectos: el paso donde una idea se vuelve construible. Le interesa lo que viene: tecnología, inteligencia artificial, hacia dónde se mueve el oficio. En Mate y Eventos lleva la visión editorial y estratégica, con una convicción: casi todo lo que define si un evento funciona ocurre donde nadie lo ve, y esa parte nunca se cuenta.",
     perfil: "https://www.linkedin.com/in/pablomquiroga/",
     // Qué hace acá adentro, que es distinto de lo que hace en el rubro.
     // No es la lista de tareas: es por qué su criterio vale. Decía "revisa y
@@ -139,13 +144,16 @@ export const AUTORES = [
   {
     id: "alexis-vidal",
     nombre: "Alexis Vidal",
-    rol: "Co-conductor · Producción",
+    rol: "Conductor y productor",
+    frase: ["Alexis arranca por la", "luz", "luz"],
+    resumen:
+      "Produce desde 1999 y lleva más de 800 producciones. Se formó con Tito Urza, escenógrafo del Teatro Colón. Es director de AV Eventos. Acá cuenta cómo se resuelve todo de verdad.",
     cargo: "Productor de eventos y co-conductor",
     jobTitle: "Director creativo y productor de eventos",
     foto: "/alexis.jpg",
     bio: "Productor y creativo desde 1999, con más de 800 producciones. Dirige AV Eventos, Growth Engine y Mate y Eventos, con una mirada que entra siempre por la luz.",
     presentacion:
-      "Alexis Vidal trabaja en eventos desde 1999 y lleva más de 800 producciones. Junto a Pablo Quiroga dirige AV Eventos, donde se ocupa del diseño conceptual y espacial, la visualización 3D y la dirección comercial de la agencia —una de las primeras del país en incorporar el diseño de espacios en 3D al proceso creativo. Su formación es deliberadamente cruzada: escenografía con Tito Urza, escenógrafo del Teatro Colón, y estudios en cine, diseño de interiores, hotelería y gastronomía. De ahí su manera de mirar, que entra siempre por la luz: cómo la luz, la forma y la textura construyen un espacio y conducen a quien lo recorre. Trabaja en eventos corporativos y sociales desde una sola pregunta: qué necesita este evento.",
+      "Alexis Vidal trabaja en eventos desde 1999 y lleva más de 800 producciones. Junto a Pablo Quiroga dirige AV Eventos, donde se ocupa del diseño conceptual y espacial, la visualización 3D y la dirección comercial de la agencia, una de las primeras del país en incorporar el diseño de espacios en 3D al proceso creativo. Su formación es deliberadamente cruzada: escenografía con Tito Urza, escenógrafo del Teatro Colón, y estudios en cine, diseño de interiores, hotelería y gastronomía. De ahí su manera de mirar, que entra siempre por la luz: cómo la luz, la forma y la textura construyen un espacio y conducen a quien lo recorre. Trabaja en eventos corporativos y sociales desde una sola pregunta: qué necesita este evento.",
     perfil: "https://www.linkedin.com/in/alexis-vidal-av/",
     enElMedio:
       "Trae el criterio de más de ochocientas producciones desde 1999. Es el que cuenta cómo se resuelve de verdad y no cómo debería resolverse. Lo estético y lo operativo no se le separan nunca, porque los aprendió juntos: escenografía con el escenógrafo del Teatro Colón, más cine, interiorismo y gastronomía.",

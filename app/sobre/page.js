@@ -1,9 +1,11 @@
-import Link from "next/link";
 import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
-import { SITE, LINKS } from "../lib/site";
+import { SITE, AUTORES } from "../lib/site";
 import Escena from "../components/Escena";
 import Palabra from "../components/Palabra";
+import Retrato from "../components/Retrato";
+
+const [pablo, alexis] = AUTORES;
 
 export const metadata = {
   alternates: { canonical: "/sobre" },
@@ -118,73 +120,35 @@ export default function Sobre() {
         </div>
       </section>
 
-      <section className="section-p" data-accent="magenta">
+      <section className="section-p section-p--corta" data-accent="magenta">
         <div className="wrap">
           <div className="eyebrow reveal">Los creadores
           </div>
           <h2>
             Quiénes están detrás.
           </h2>
-
-          <div className="hosts">
-            <article className="reveal">
-              <div className="host__photo sala"><span className="sala__luz" aria-hidden="true" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/pablo.jpg" alt="Pablo Quiroga" />
-              </div>
-              <h3 className="host__name">
-                <Link href="/sobre/pablo-quiroga">Pablo Quiroga</Link>
-              </h3>
-              <div className="host__role">Co-conductor · Visión editorial</div>
-              <p className="host__bio">
-                Pablo lleva más de 18 años en los eventos, y los conoce desde
-                adentro. Empezó como productor técnico en shows masivos
-                —recitales internacionales en estadios— y con los años pasó a la
-                producción general. Hoy hace producción de eventos en general y
-                dirige{" "}
-                <a
-                  href={LINKS.webAvEventos}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  AV Eventos
-                </a>
-                , Growth Engine y Mate y Eventos junto a Alexis Vidal. De todo
-                ese recorrido le quedó una obsesión: profesionalizar la industria
-                y compartir lo que casi nunca se cuenta. Acá lleva la visión
-                editorial y estratégica.
-              </p>
-            </article>
-
-            <article className="reveal" style={{ transitionDelay: ".1s" }}>
-              <div className="host__photo sala"><span className="sala__luz" aria-hidden="true" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/alexis.jpg" alt="Alexis Vidal" />
-              </div>
-              <h3 className="host__name">
-                <Link href="/sobre/alexis-vidal">Alexis Vidal</Link>
-              </h3>
-              <div className="host__role">Co-conductor · Producción</div>
-              <p className="host__bio">
-                Alexis es productor y creativo, de cabeza práctica y resolutiva:
-                de los que hacen que las cosas pasen. Su fuerte es la operación
-                real, donde la creatividad y la técnica tienen que convivir todo
-                el tiempo. Junto a Pablo dirige{" "}
-                <a
-                  href={LINKS.webAvEventos}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  AV Eventos
-                </a>
-                , Growth Engine y Mate y Eventos, y acá aporta análisis,
-                experiencia de cancha y una mirada honesta sobre los desafíos de
-                cada día.
-              </p>
-            </article>
-          </div>
         </div>
       </section>
+
+      {/* Cada uno con el diseño de su página del dossier. El primer párrafo es el
+          de la presentación; el segundo, lo que esta página ya contaba. */}
+      <Retrato p={pablo}>
+        <p className="retrato__mas reveal">
+          Empezó como productor técnico en shows masivos, con recitales
+          internacionales en estadios, y con los años pasó a la producción
+          general. Junto a Alexis Vidal dirige también Growth Engine y Mate y
+          Eventos. De todo ese recorrido le quedó una obsesión:
+          profesionalizar la industria y compartir lo que casi nunca se cuenta.
+        </p>
+      </Retrato>
+      <Retrato p={alexis}>
+        <p className="retrato__mas reveal">
+          Productor y creativo, de cabeza práctica y resolutiva: de los que
+          hacen que las cosas pasen. Su fuerte es la operación real, donde la
+          creatividad y la técnica tienen que convivir todo el tiempo. Junto a
+          Pablo Quiroga dirige también Growth Engine y Mate y Eventos.
+        </p>
+      </Retrato>
 
       <Footer />
     </>

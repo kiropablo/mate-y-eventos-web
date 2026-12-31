@@ -5,34 +5,9 @@ import Footer from "../../components/Footer";
 import { getEpisodes, partirTitulo, formatDate } from "../../lib/youtube";
 import { getArticulos } from "../../lib/articulos";
 import { migas } from "../../lib/migas";
-import { SITE, LINKS, AUTORES } from "../../lib/site";
+import { SITE, AUTORES } from "../../lib/site";
 import { jsonLdSeguro } from "../../lib/jsonld";
-import Escena from "../../components/Escena";
-
-// La biografía se guarda en texto plano y el link se pone acá, al dibujarla.
-//
-// Guardarla con el <a> adentro obligaría a inyectar HTML crudo en la página, y
-// además ese mismo texto lo lee el schema y la descripción de Google, donde una
-// etiqueta no es un link: es basura en el medio de una oración.
-function conLinkAV(texto) {
-  return String(texto || "")
-    .split("AV Eventos")
-    .flatMap((trozo, i) =>
-      i === 0
-        ? [trozo]
-        : [
-            <a
-              key={`av-${i}`}
-              href={LINKS.webAvEventos}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              AV Eventos
-            </a>,
-            trozo,
-          ]
-    );
-}
+import Retrato, { conLinkAV } from "../../components/Retrato";
 
 // La página de cada uno.
 //
@@ -75,18 +50,11 @@ export function generateMetadata({ params }) {
   };
 }
 
-// Nombre y apellido, cada uno en su renglón. El espacio queda en el texto.
-function partido(nombre) {
-  const [a, ...b] = nombre.split(" ");
-  return <><span>{a}</span> <span>{b.join(" ")}</span></>;
-}
-
 export default async function Persona({ params }) {
   const p = quienEs(params.quien);
   if (!p) notFound();
 
   const otro = AUTORES.find((a) => a.id !== p.id);
-  const foto = p.foto || `/${p.id.split("-")[0]}.jpg`;
 
   // Los episodios se piden a YouTube y pueden no venir: la página tiene que
   // salir igual, porque lo que la sostiene es la biografía y no la lista.
@@ -133,70 +101,23 @@ export default async function Persona({ params }) {
         <SiteNav />
       </div>
 
-      <section className="page-top page-top--persona" data-accent="blue">
-        <Escena de="persona" />
-        <div className="wrap">
+      <Retrato
+        p={p}
+        abre
+        migas={
           <div className="eyebrow reveal">
             <Link href="/sobre">Quiénes somos</Link> / {p.nombre}
           </div>
-          <h1 className="t-nombre">{partido(p.nombre)}</h1>
-          <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
-            {p.cargo} de <strong>{SITE.name}</strong>. {conLinkAV(p.bio)}
-          </p>
-          <div className="botones">
-            {p.perfil ? (
-              <a
-                className="btn btn--ghost"
-                href={p.perfil}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </a>
-            ) : null}
-            {/* Al sitio de la productora, no a su LinkedIn: un botón que se
-                llama como la empresa tiene que llevar a la empresa. */}
-            <a
-              className="btn btn--ghost"
-              href={LINKS.webAvEventos}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              AV Eventos
-            </a>
-          </div>
-        </div>
-      </section>
+        }
+      />
 
       <section className="section-p" data-accent="blue">
         <div className="wrap">
-          <div className="persona">
-            <div className="persona__foto sala">
-              <span className="sala__luz" aria-hidden="true" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={foto} alt={p.nombre} width={800} height={1000} />
-            </div>
+          <div className="persona persona--par">
             <div className="persona__texto">
-              {p.presentacion ? (
-                <section className="sem-bloque reveal">
-                  <h2 className="ag-mes">Quién es</h2>
-                  <p className="sem-nota">{conLinkAV(p.presentacion)}</p>
-                </section>
-              ) : null}
-
               <section className="sem-bloque reveal">
-                <h2 className="ag-mes">El recorrido</h2>
-                <dl className="ver-lista">
-                  {p.recorrido.map(([titulo, texto]) => (
-                    <div className="ver-item" key={titulo}>
-                      <dt>{conLinkAV(titulo)}</dt>
-                      <dd>{conLinkAV(texto)}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="sem-nota" style={{ marginTop: "18px" }}>
-                  Lo que le quedó de todo eso: <em>{p.obsesion}</em>
-                </p>
+                <h2 className="ag-mes">Quién es</h2>
+                <p className="sem-nota">{conLinkAV(p.presentacion)}</p>
               </section>
 
               <section className="sem-bloque reveal">
@@ -222,6 +143,23 @@ export default async function Persona({ params }) {
                     : "los firma el equipo."}
                 </p>
               </section>
+            </div>
+            <div className="persona__texto">
+              <section className="sem-bloque reveal">
+                <h2 className="ag-mes">El recorrido</h2>
+                <dl className="ver-lista">
+                  {p.recorrido.map(([titulo, texto]) => (
+                    <div className="ver-item" key={titulo}>
+                      <dt>{conLinkAV(titulo)}</dt>
+                      <dd>{conLinkAV(texto)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="sem-nota" style={{ marginTop: "18px" }}>
+                  Lo que le quedó de todo eso: <em>{p.obsesion}</em>
+                </p>
+              </section>
+
             </div>
           </div>
 
