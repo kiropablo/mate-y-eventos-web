@@ -260,17 +260,17 @@ Todo lo que se puede contar, se cuenta solo: lo escribe `scripts/contar-estado.m
 desde la Action **Estado**, todos los días a las 11 (después de toda la cadena de contenido). Lo de abajo no se toca a mano.
 
 <!-- CONTADO:INICIO -->
-Contado solo el 30/12/2026. No editar a mano: lo reescribe
+Contado solo el 31/12/2026. No editar a mano: lo reescribe
 `scripts/contar-estado.mjs` y se pierde.
 
-- **58 transcripciones**, 58 con subtítulos.
-- **66 artículos**, todos publicados.
-- **70 términos de glosario publicados** de 108 generados: quedan 38 en borrador.
-- **617 eventos aprobados** en la agenda y 141 sin aprobar (borradores IA y archivados).
+- **59 transcripciones**, 59 con subtítulos.
+- **67 artículos**: 66 publicados y 1 en borrador.
+- **70 términos de glosario publicados** de 111 generados: quedan 41 en borrador.
+- **617 eventos aprobados** en la agenda y 155 sin aprobar (borradores IA y archivados).
 - **10 eventos verificados** por su organizador.
-- De los aprobados: 314 sin fecha anunciada y 10 argentinos sin provincia. **No son datos que falten cargar**: son eventos cuya fecha o sede todavía no se anunció, y completarlos sería inventar.
-- Search Console, semana del 22/12/2026 al 28/12/2026: **64 clics y 19.398 impresiones**. El grueso sigue entrando por fichas de agenda.
-- YouTube: **85.462 visitas** y 391 suscriptores. Ojo: `STATS.vistasYouTube` en `app/lib/site.js` es un número aparte, escrito a mano, y es el que se publica en la web.
+- De los aprobados: 313 sin fecha anunciada y 10 argentinos sin provincia. **No son datos que falten cargar**: son eventos cuya fecha o sede todavía no se anunció, y completarlos sería inventar.
+- Search Console, semana del 23/12/2026 al 29/12/2026: **58 clics y 19.116 impresiones**. El grueso sigue entrando por fichas de agenda.
+- YouTube: **85.987 visitas** y 392 suscriptores. Ojo: `STATS.vistasYouTube` en `app/lib/site.js` es un número aparte, escrito a mano, y es el que se publica en la web.
 <!-- CONTADO:FIN -->
 
 Los de Search Console y YouTube salen del **panel** (`datos.mateyeventos.com/api/data`,
