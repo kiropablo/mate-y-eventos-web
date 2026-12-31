@@ -9,6 +9,9 @@ const cl = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
 // siguiendo al scroll; y al pasar SUELTA salta como un resorte a su lugar.
 // Es igual hacia los dos lados y nunca vuelve a saltar en el mismo punto.
 const QUIETO = 0.35, SUELTA = 0.7, ASOMO = 0.24;
+// El último también se queda quieto un tramo antes de que la página siga bajando:
+// en total, casi una pantalla de scroll, como los demás.
+const COLA = 0.5;
 
 export default function Empuja({ children }) {
   const ref = useRef(null);
@@ -28,7 +31,7 @@ export default function Empuja({ children }) {
     let paso = 1;
     const mideAlto = () => {
       paso = sala.offsetHeight * 1.35;
-      zona.style.height = `${sala.offsetHeight + paso * (n - 1)}px`;
+      zona.style.height = `${sala.offsetHeight + paso * (n - 1 + COLA)}px`;
     };
 
     let fijo = 0, descansa = true, reloj = 0;
