@@ -40,7 +40,7 @@ export default function EpisodiosEmpuja({ episodios }) {
             <div className="emp__fila">
               <div className="emp__tapa">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.tapa} srcSet={`${p.tapa} 1120w, ${p.grande} 1600w`} sizes="(max-width:820px) 100vw, 64vw" width={1600} height={900} alt={`Portada del episodio con ${quien}: ${tema}`} loading="lazy" />
+                <img src={p.tapa} srcSet={`${p.tapa} 1120w, ${p.grande} 1600w`} sizes="(max-width:820px) 100vw, 64vw" width={1600} height={900} alt={`Portada del episodio con ${quien}: ${tema}`} loading="lazy" decoding="async" />
               </div>
               <div className="emp__datos">
                 <h2>
