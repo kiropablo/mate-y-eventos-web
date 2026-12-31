@@ -776,6 +776,15 @@ section.sus-caja>h2{grid-column:1;grid-row:1/span 3}
 @media(max-width:680px){.ver-item{grid-template-columns:minmax(0,1fr)}}
 .inv-grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.4vw,64px) clamp(24px,3.4vw,52px)}
 .inv-tarjeta{text-decoration:none;isolation:isolate}
+/* Mientras haya una sola ficha: foto a la izquierda y texto al lado, sin huecos */
+@media(min-width:821px){
+  .inv-grilla:has(>:only-child){grid-template-columns:minmax(0,1fr)}
+  .inv-tarjeta:only-child{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(30px,5vw,80px)}
+  .inv-tarjeta:only-child>*{grid-column:2}
+  .inv-tarjeta:only-child .inv-tarjeta__foto{grid-column:1;grid-row:1/-1;margin:0}
+  .inv-tarjeta:only-child h2{align-self:end;font-size:clamp(44px,5.6vw,84px)}
+  .inv-tarjeta:only-child p{font-size:20px}
+}
 .inv-tarjeta__foto{display:block;height:auto;aspect-ratio:4/5;margin-bottom:18px;mix-blend-mode:normal}
 .inv-tarjeta h2{font-size:clamp(30px,3.6vw,52px);line-height:.98}
 .inv-tarjeta:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
