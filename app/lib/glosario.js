@@ -54,6 +54,11 @@ function parsear(crudo, slug) {
     // Otras formas de decirlo. Sirven para la búsqueda de la página.
     alias: Array.isArray(datos.alias) ? datos.alias : [],
     definicionCorta: datos.definicionCorta || "",
+    // Opcionales: el título y el resumen para Google, cuando la forma común
+    // ("Timing: qué es") se queda corta. Van aparte de la definición porque
+    // esa también sale en el índice, en el newsletter y en el panel.
+    tituloSeo: datos.tituloSeo || "",
+    descripcionSeo: datos.descripcionSeo || "",
     episodio: datos.episodio || "",
     episodioTitulo: datos.episodioTitulo || "",
     minuto: datos.minuto || "",

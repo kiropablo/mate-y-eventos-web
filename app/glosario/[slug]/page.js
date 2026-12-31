@@ -31,12 +31,12 @@ export function generateMetadata({ params }) {
     // ninguna de las 59 páginas entraba entera en lo que muestra Google, ni
     // siquiera "VJ", que son dos letras. Además esta forma coincide con cómo
     // se busca de verdad ("qué es un rider técnico").
-    title: `${t.termino}: qué es`,
-    description: t.definicionCorta,
+    title: t.tituloSeo ? { absolute: t.tituloSeo } : `${t.termino}: qué es`,
+    description: t.descripcionSeo || t.definicionCorta,
     openGraph: {
       type: "article",
       title: `${t.termino} · Glosario de ${SITE.name}`,
-      description: t.definicionCorta,
+      description: t.descripcionSeo || t.definicionCorta,
       url: `${SITE.url}/glosario/${t.slug}`,
       siteName: SITE.name,
       locale: "es_AR",
@@ -45,7 +45,7 @@ export function generateMetadata({ params }) {
     twitter: {
       card: "summary_large_image",
       title: `${t.termino} · Glosario de ${SITE.name}`,
-      description: t.definicionCorta,
+      description: t.descripcionSeo || t.definicionCorta,
       images: ["/og-default.jpg"],
     },
   };

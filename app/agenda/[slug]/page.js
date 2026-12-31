@@ -16,6 +16,7 @@ import {
   nombreConAnio,
   tituloDeEvento,
 } from "../../lib/agenda";
+import { mejoraDeEvento, parrafosDeEvento } from "../../lib/fichas-mejoradas";
 import { SITE } from "../../lib/site";
 import { migas } from "../../lib/migas";
 import { todosLosCortes, textosDe } from "../cortes";
@@ -65,20 +66,24 @@ export async function generateMetadata({ params }) {
   // nada; lo que sí hace es dejar de esconderle el dato que vino a buscar.
   const cuando = formatRango(ev);
   const encabezado = [cuando, lugar].filter(Boolean).join(" · ");
-  const descripcion = [encabezado, ev.descCorta]
+  // Algunas fichas tienen el título y el resumen escritos a mano para la
+  // edición que viene. Ver lib/fichas-mejoradas.
+  const mejora = mejoraDeEvento(ev);
+  const descripcion = mejora?.descripcion || [encabezado, ev.descCorta]
     .filter(Boolean)
     .join(". ")
     .slice(0, 300) ||
     `${conAnio}${lugar ? `, ${lugar}` : ""}. Fechas, información oficial y contactos, en la agenda de ${SITE.name}.`;
 
   return {
-    title: tituloDeEvento(ev),
+    title: mejora ? { absolute: mejora.titulo } : tituloDeEvento(ev),
     description: descripcion,
     alternates: { canonical: `/agenda/${ev.slug}` },
     openGraph: {
       type: "article",
       title: `${conAnio} — ${formatRango(ev)}`,
       description:
+        mejora?.descripcion ||
         ev.descCorta ||
         `${conAnio}${lugar ? `, ${lugar}` : ""}. Fechas, información oficial y contactos.`,
       url: `${SITE.url}/agenda/${ev.slug}`,
@@ -93,6 +98,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: `${conAnio} — ${formatRango(ev)}`,
       description:
+        mejora?.descripcion ||
         ev.descCorta ||
         `${conAnio}${lugar ? `, ${lugar}` : ""}. Fechas e información oficial.`,
     },
@@ -195,7 +201,12 @@ export default async function Evento({ params }) {
         eventAttendanceMode:
           "https://schema.org/OfflineEventAttendanceMode",
         ...(ev.descCorta || ev.descLarga
-          ? { description: ev.descCorta || ev.descLarga.slice(0, 300) }
+          ? {
+              description:
+                mejoraDeEvento(ev)?.descripcion ||
+                ev.descCorta ||
+                ev.descLarga.slice(0, 300),
+            }
           : {}),
         // La portada que generamos nosotros, no el adjunto de Airtable: ese
         // link lleva la hora de vencimiento adentro de la propia URL y Google
@@ -394,13 +405,11 @@ export default async function Evento({ params }) {
               {(ev.descLarga || ev.descCorta) && (
                 <>
                   <h2 className="ev-h2">De qué se trata</h2>
-                  {(ev.descLarga || ev.descCorta)
-                    .split(/\n{2,}/)
-                    .map((p, i) => (
-                      <p className="ev-parrafo" key={i}>
-                        {p}
-                      </p>
-                    ))}
+                  {parrafosDeEvento(ev).map((p, i) => (
+                    <p className="ev-parrafo" key={i}>
+                      {p}
+                    </p>
+                  ))}
                 </>
               )}
 
