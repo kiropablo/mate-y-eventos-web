@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 
 const cl = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
 
-// El mate blanco, con su humo. El mate es una foto (sale de dos fotos reales del
-// set: el cuerpo de una y el borde con la bombilla de la otra) con el logo grabado.
+// El mate blanco, con su humo. El mate es una foto (armada con dos fotos
+// reales del set: el borde, la yerba y la bombilla de una, el cuerpo de la otra) con el logo grabado.
 // El humo se dibuja en el momento, encima: sube siempre despacio, y con el scroll
 // crece y se apura. Sin permiso para moverse queda quieto; sin WebGL, no hay humo.
 const VERTICES = "attribute vec2 p;varying vec2 q;void main(){q=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
@@ -119,7 +119,7 @@ export default function Mate({ children, fondo }) {
           <div className="mate__texto">{children}</div>
           <div className="mate__foto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/marca/mate-blanco.webp" srcSet="/marca/mate-blanco-celu.webp 444w, /marca/mate-blanco.webp 740w" sizes="(max-width:820px) 60vw, 40vh" width={740} height={1840} alt="Mate blanco con el logo de Mate y Eventos grabado en plateado" loading="lazy" />
+            <img src="/marca/mate-blanco.webp" srcSet="/marca/mate-blanco-celu.webp 620w, /marca/mate-blanco.webp 1104w" sizes="(max-width:820px) 60vw, 38vh" width={1104} height={2856} alt="Mate blanco con el logo de Mate y Eventos grabado en plateado" loading="lazy" />
             <canvas aria-hidden="true" />
           </div>
         </div>
