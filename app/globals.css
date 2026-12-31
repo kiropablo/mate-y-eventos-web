@@ -1024,6 +1024,26 @@ footer.site>.fondo{opacity:.8}
   .empuja--viva .empuja__flechas{display:none}
 }
 @media(max-width:820px) and (max-height:680px){.emp__fecha{display:none}.emp__datos{margin-top:12px}.emp__fila{padding-top:max(14svh,76px)}}
-@media print{.empuja{display:none}}
+@media print{.empuja,.mate{display:none}}
 
 @media print{.escena,.fondo,.piezas,.nav,footer.site,.pbar,.barrido{display:none!important}body{background:#fff;color:#000}}
+
+/* ---------- El mate blanco con su humo ----------
+   La foto mide 740x1840: el borde del mate queda al 25 % de su alto y la base al 69 %. */
+.mate{position:relative;height:210vh;background:#05030b}
+.mate__sala{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate}
+.mate__mesa{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--noche) 0,transparent 24% 48%,rgb(5 3 11/.9) 76%,#05030b)}
+.mate__cols{height:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;column-gap:clamp(20px,4vw,70px)}
+.mate__texto{position:relative;z-index:1}
+.mate .gigante{font-size:clamp(38px,5.6vw,84px)}
+.mate__foto{--alto:min(96vh,1040px);position:absolute;bottom:calc(var(--alto)*-.17);height:var(--alto);aspect-ratio:740/1840;right:max(9vw,calc(50vw - 520px));transform:translate3d(0,calc((1 - var(--p,0))*7%),0) scale(calc(.94 + .06*var(--p,0)));transform-origin:50% 69%}
+.mate__foto img{width:100%;height:100%;display:block}
+.mate__foto canvas{position:absolute;left:55.5%;bottom:72.6%;width:250%;height:62%;transform:translateX(-50%);pointer-events:none}
+@media(max-width:820px){
+  .mate{height:180vh}
+  .mate__cols{display:block;padding-top:clamp(64px,11vh,110px)}
+  .mate .gigante{font-size:clamp(38px,11.4vw,72px)}
+  .mate__foto{--alto:min(66vh,176vw);right:auto;left:50%;margin-left:calc(var(--alto)*-.201);bottom:calc(var(--alto)*-.12)}
+  .mate__foto canvas{width:230%;height:46%}
+}
+@media(prefers-reduced-motion:reduce){.mate{height:auto}.mate__sala{position:relative}}

@@ -18,6 +18,7 @@ import { PORTADAS } from "./lib/portadas";
 import Palabra from "./components/Palabra";
 import { Luz, Piezas, Forma } from "./components/Escena";
 import TiraEpisodios from "./components/TiraEpisodios";
+import Mate from "./components/Mate";
 import Figuritas from "./components/Figuritas";
 import { getFiguritas } from "./lib/figuritas";
 import Marcador from "./components/Marcador";
@@ -262,6 +263,13 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------- EL MATE ---------- */}
+      <Mate fondo={<Luz foto="cortina" funde de="70% 34% 40% 52% 20% 20%" />}>
+        <p className="gigante">
+          Siempre con un <Palabra acto="sube">mate</Palabra> de por medio.
+        </p>
+      </Mate>
 
       {/* ---------- INVITADOS ---------- */}
       {figuritas.length ? (
