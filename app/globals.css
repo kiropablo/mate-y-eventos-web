@@ -326,6 +326,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 .flechas svg{width:22px;fill:none;stroke-width:2}
 .pista{--borde:max(var(--lado),(100% - var(--ancho))/2);display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--borde);padding:4px var(--borde) 22px;scrollbar-width:none}
 .pista::-webkit-scrollbar{display:none}
+.pista--gira{overflow:hidden;overflow:clip;overflow-clip-margin:0;scroll-snap-type:none;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.pista--gira li{will-change:transform}
+.pista--gira a{cursor:inherit;-webkit-user-drag:none}
+.pista--agarrada{cursor:grabbing}
+.pista--agarrada .epi{pointer-events:none}
 .pista li{flex:0 0 min(400px,82vw);scroll-snap-align:start}
 .epi{display:block;text-decoration:none}
 .epi__tit{display:block;margin-top:14px;font-weight:560;font-size:18px;line-height:1.32}

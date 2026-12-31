@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Carrusel from "./Carrusel";
 import { PORTADAS } from "../lib/portadas";
 import { partirTitulo } from "../lib/youtube";
 
@@ -26,7 +27,7 @@ export function Tapa({ ep }) {
 
 export default function TiraEpisodios({ titulo, episodios }) {
   return (
-    <section className="tira" data-tira="">
+    <Carrusel className="tira">
       <div className="wrap tira__cab">
         <p className="tira__tit">{titulo}</p>
         <div className="flechas">
@@ -55,6 +56,6 @@ export default function TiraEpisodios({ titulo, episodios }) {
       <div className="wrap">
         <Link href="/episodios" className="btn btn--ghost">Ver todos los episodios</Link>
       </div>
-    </section>
+    </Carrusel>
   );
 }

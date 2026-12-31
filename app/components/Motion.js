@@ -123,20 +123,9 @@ export default function Motion() {
       }
     }
 
-    // Las flechas de las tiras corren el scroll de siempre, no lo reemplazan.
-    const flechas = (e) => {
-      const b = e.target.closest?.("[data-ir]");
-      if (!b) return;
-      const p = b.closest("[data-tira]").querySelector(".pista");
-      const li = p.children;
-      if (li.length > 1) p.scrollBy({ left: b.dataset.ir * (li[1].offsetLeft - li[0].offsetLeft), behavior: quieto ? "auto" : "smooth" });
-    };
-    document.addEventListener("click", flechas);
-
     return () => {
       ojo.disconnect();
       sueltas.forEach((f) => f());
-      document.removeEventListener("click", flechas);
     };
   }, [pathname]);
 
