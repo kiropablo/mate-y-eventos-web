@@ -18,6 +18,8 @@ import { PORTADAS } from "./lib/portadas";
 import Palabra from "./components/Palabra";
 import { Luz, Piezas, Forma } from "./components/Escena";
 import TiraEpisodios from "./components/TiraEpisodios";
+import FotoViva from "./components/FotoViva";
+import EpisodiosEmpuja, { conColor } from "./components/EpisodiosEmpuja";
 
 export const revalidate = 3600;
 
@@ -65,6 +67,9 @@ export default async function Home() {
   // El último episodio que ya tiene retrato y portada nueva: es el que abre la
   // página en grande. Cambia solo cuando se suma uno en lib/portadas.js.
   const conCara = episodes.find((e) => PORTADAS[e.id]?.retrato);
+  // Los que van a pantalla entera; el resto sigue en la tira, sin repetirse.
+  const empujan = conColor(episodes).filter((e) => e !== conCara).slice(0, 5);
+  const enLaTira = episodes.filter((e) => e !== conCara && !empujan.includes(e)).slice(0, 16);
   const r = radiografia(eventos);
   const bi = r.bimestre;
 
@@ -129,13 +134,7 @@ export default async function Home() {
           <SiteNav />
         </div>
         <div className="wrap hero__grid">
-          <div className="hero__caras">
-            <picture>
-              <source media="(max-width:820px)" srcSet="/marca/pablo-y-alexis-celu.webp" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/marca/pablo-y-alexis.webp" width={1500} height={922} alt="Pablo Quiroga y Alexis Vidal, conductores de Mate y Eventos" fetchPriority="high" />
-            </picture>
-          </div>
+          <FotoViva alt="Pablo Quiroga y Alexis Vidal, conductores de Mate y Eventos" />
           <span className="sala__luz" aria-hidden="true" />
           <div className="hero__texto">
             {/* El h1 dice qué es esto y va entero, como siempre. Lo que se ve
@@ -194,8 +193,10 @@ export default async function Home() {
         </section>
       ) : null}
 
-      {episodes.length > 0 ? (
-        <TiraEpisodios titulo="Los últimos episodios" episodios={episodes.slice(0, 16)} />
+      {empujan.length > 1 ? <EpisodiosEmpuja episodios={empujan} /> : null}
+
+      {enLaTira.length > 0 ? (
+        <TiraEpisodios titulo="Más episodios" episodios={enLaTira} />
       ) : null}
 
       <div className="marq">
