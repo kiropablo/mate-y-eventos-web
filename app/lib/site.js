@@ -60,6 +60,7 @@ export const LINKS = {
 // Navegación principal.
 export const NAV = [
   { href: "/episodios", label: "Episodios" },
+  { href: "/invitados", label: "Invitados" },
   { href: "/articulos", label: "Artículos" },
   { href: "/agenda", label: "Agenda" },
   { href: "/glosario", label: "Glosario" },

@@ -18,6 +18,8 @@ import { PORTADAS } from "./lib/portadas";
 import Palabra from "./components/Palabra";
 import { Luz, Piezas, Forma } from "./components/Escena";
 import TiraEpisodios from "./components/TiraEpisodios";
+import Figuritas from "./components/Figuritas";
+import { getFiguritas } from "./lib/figuritas";
 import Marcador from "./components/Marcador";
 import FotoViva from "./components/FotoViva";
 import EpisodiosEmpuja, { conColor } from "./components/EpisodiosEmpuja";
@@ -71,6 +73,8 @@ export default async function Home() {
   // Los que van a pantalla entera; el resto sigue en la tira, sin repetirse.
   const empujan = conColor(episodes).filter((e) => e !== conCara).slice(0, 5);
   const enLaTira = episodes.filter((e) => e !== conCara && !empujan.includes(e)).slice(0, 16);
+  // Un adelanto de Invitados: tres figuritas, las mismas frases de esa página.
+  const figuritas = getFiguritas().slice(0, 3);
   const r = radiografia(eventos);
   const bi = r.bimestre;
 
@@ -258,6 +262,20 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* ---------- INVITADOS ---------- */}
+      {figuritas.length ? (
+        <section className="section-p">
+          <Luz foto="cortina" funde de="50% 44% 60% 56% 92% 20%" />
+          <div className="wrap">
+            <div className="eyebrow reveal">Invitados</div>
+            <h2>Lo dijeron en el mate</h2>
+            <p className="lead">Cada figurita tiene atrás una frase del invitado. Dalas vuelta.</p>
+            <Figuritas lista={figuritas} adelanto />
+            <Link className="btn" href="/invitados">Ver todos los invitados</Link>
+          </div>
+        </section>
+      ) : null}
 
       {/* ---------- PRÓXIMOS EVENTOS ---------- */}
       {proximos.length > 0 && (

@@ -3,7 +3,7 @@ import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import { getInvitados } from "../lib/invitados";
 import { migas } from "../lib/migas";
-import { SITE, AUTORES } from "../lib/site";
+import { SITE } from "../lib/site";
 import { jsonLdSeguro } from "../lib/jsonld";
 import Escena, { Luz } from "../components/Escena";
 import Figuritas from "../components/Figuritas";
@@ -35,38 +35,14 @@ export const metadata = {
   },
 };
 
-// Los dos conductores entran a este listado, pero NO con una ficha propia.
-//
-// Pablo y Alexis ya son entidades del schema, declaradas una sola vez en
-// layout.js, con /sobre/{id} como su ProfilePage. Darles además una ficha de
-// invitado crearía un SEGUNDO Person con el mismo nombre: para Google y para
-// una IA serían dos personas distintas que casualmente se llaman igual, y la
-// autoridad se partiría en dos en vez de concentrarse. Es exactamente lo que
-// el grafo de entidades del layout existe para evitar.
-//
-// Así que aparecen con su tarjeta —que es lo que se quería— y el link lleva a
-// la página que ya tienen. Una persona, una página canónica.
-function losConductores() {
-  return AUTORES.map((a) => ({
-    slug: a.id,
-    href: `/sobre/${a.id}`,
-    nombre: a.nombre,
-    rol: a.jobTitle || a.cargo,
-    bio: a.bio,
-    foto: a.foto || `/${a.id.split("-")[0]}.jpg`,
-    episodios: [],
-    conduce: true,
-  }));
-}
-
+// Pablo y Alexis NO van en esta lista: conducen, no son invitados. Su página es
+// /sobre/{id}, que cuelga de Quiénes somos.
 export default function Invitados() {
-  const invitados = getInvitados().map((i) => ({
+  const lista = getInvitados().map((i) => ({
     ...i,
     href: `/invitados/${i.slug}`,
     foto: i.foto ? `/invitados/${i.slug}.jpg` : "",
   }));
-  // Los conductores primero: son los que sostienen todo lo demás.
-  const lista = [...losConductores(), ...invitados];
   const figuritas = getFiguritas();
 
   const jsonLd = {
@@ -117,16 +93,8 @@ export default function Invitados() {
           </div>
           <h1>Las <Palabra acto="suena">voces</Palabra> de la industria</h1>
           <p className="lead reveal" style={{ transitionDelay: ".1s" }}>
-              {/* El texto ya no puede decir "los que pasaron por el podcast":
-                  en esta lista están también los dos que lo conducen, y gente
-                  del rubro que todavía no vino a grabar. Decir "vinieron a
-                  contar cómo trabajan" de alguien que nunca vino sería falso,
-                  y es el tipo de frase que nadie vuelve a leer después. */}
-              {invitados.length === 0
-                ? "Las personas de la industria que sostienen este medio, y las que pasaron a contar cómo trabajan."
-                : `Los dos que conducen y ${invitados.length} ${
-                    invitados.length === 1 ? "persona" : "personas"
-                  } de la industria. Cada ficha lleva a lo que esa persona contó.`}
+              Productores, técnicos, artistas y creativos de la industria de
+              eventos, y lo que cada uno contó de su trabajo.
           </p>
         </div>
       </section>
@@ -171,17 +139,13 @@ export default function Invitados() {
                   {i.rol ? <span className="inv-tarjeta__rol">{i.rol}</span> : null}
                   {i.bio ? <p>{i.bio}</p> : null}
                   <span className="inv-tarjeta__eps">
-                    {/* Los conductores están en TODOS los episodios, así que
-                        contarlos no dice nada: dice que conducen. Y una ficha
-                        sin episodio —alguien del rubro que todavía no vino— no
-                        tiene que mentir diciendo «0 episodios». */}
-                    {i.conduce
-                      ? "Conduce el podcast"
-                      : i.episodios.length === 0
-                        ? "Todavía no pasó por el podcast"
-                        : i.episodios.length === 1
-                          ? "1 episodio"
-                          : `${i.episodios.length} episodios`}
+                    {/* Una ficha sin episodio —alguien del rubro que todavía no
+                        vino— no tiene que mentir diciendo «0 episodios». */}
+                    {i.episodios.length === 0
+                      ? "Todavía no pasó por el podcast"
+                      : i.episodios.length === 1
+                        ? "1 episodio"
+                        : `${i.episodios.length} episodios`}
                   </span>
                 </Link>
               ))}

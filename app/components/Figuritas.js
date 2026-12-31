@@ -8,7 +8,7 @@ import { Forma } from "./Escena";
 // al episodio. Con mouse se dan vuelta al pasar; con el dedo o el teclado, al
 // tocarlas. Giran con un resorte pesado: arrancan lento, se pasan un poquito y
 // se asientan. Sin JavaScript se ven las portadas, y las frases están en el HTML.
-export default function Figuritas({ lista }) {
+export default function Figuritas({ lista, adelanto = false }) {
   const mesa = useRef(null);
 
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function Figuritas({ lista }) {
   }, []);
 
   return (
-    <ul className="mesa" ref={mesa}>
+    <ul className={adelanto ? "mesa mesa--tres" : "mesa"} ref={mesa}>
       {lista.map((f) => (
         <li className="fig" key={f.id} style={{ "--c": f.color, "--l": f.luz }}>
           <div className="fig__sombra" aria-hidden="true" />
